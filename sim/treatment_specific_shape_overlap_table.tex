@@ -1,0 +1,30 @@
+\begin{table}[H]
+\centering
+\caption{Treatment-specific shape simulation at $n=500$ over 1000 Monte Carlo replications under strong overlap and weak positivity.}
+\label{tab:treatment_specific_shape}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc@{\hspace{6pt}}ccccc}
+\toprule
+& \multicolumn{5}{c}{Strong overlap} & \multicolumn{5}{c}{Weak positivity} \\
+\cmidrule(lr){2-6} \cmidrule(lr){7-11}
+Estimator & Bias & ESD & RMSE & Cover. & Width & Bias & ESD & RMSE & Cover. & Width \\
+\midrule
+Arm-specific-error TMLE & 0.020 & 0.098 & 0.101 & 0.956 & 0.413 & 0.018 & 0.110 & 0.112 & 0.947 & 0.459 \\
+Arm-specific-error plug-in & 0.007 & 0.100 & 0.100 & 0.955 & 0.410 & 0.008 & 0.111 & \textbf{0.111} & \textbf{0.950} & 0.457 \\
+Pooled common-error TMLE & -0.268 & \textbf{0.075} & 0.278 & 0.057 & 0.274 & -0.259 & 0.086 & 0.273 & 0.117 & 0.302 \\
+Pooled common-error plug-in (Kim) & -0.275 & 0.075 & 0.285 & 0.045 & \textbf{0.268} & -0.272 & \textbf{0.086} & 0.285 & 0.088 & \textbf{0.293} \\
+Gaussian OLS & -0.000 & 0.099 & \textbf{0.099} & 0.936 & 0.366 & 0.002 & 0.111 & 0.111 & 0.920 & 0.409 \\
+AIPW & 0.000 & 0.100 & 0.100 & 0.957 & 0.411 & \textbf{0.000} & 0.142 & 0.142 & 0.954 & 0.576 \\
+Entropy balancing & \textbf{0.000} & 0.099 & 0.099 & 0.944 & 0.388 & 0.002 & 0.117 & 0.117 & 0.928 & 0.432 \\
+DoubleML-IRM & 0.000 & 0.102 & 0.102 & \textbf{0.950} & 0.401 & -0.007 & 0.152 & 0.152 & 0.951 & 0.571 \\
+HAL-DR & 0.008 & 0.101 & 0.101 & 0.938 & 0.382 & 0.015 & 0.127 & 0.128 & 0.914 & 0.453 \\
+MA-DR & 0.002 & 0.102 & 0.102 & 0.925 & 0.392 & -0.031 & 0.165 & 0.168 & 0.908 & 0.574 \\
+BART & 0.018 & 0.105 & 0.107 & 0.954 & 0.442 & 0.045 & 0.125 & 0.132 & 0.928 & 0.492 \\
+Forest-based TMLE & 0.046 & 0.106 & 0.116 & 0.923 & 0.412 & 0.093 & 0.122 & 0.154 & 0.888 & 0.468 \\
+\bottomrule
+\end{tabular}%
+}
+\par\medskip
+\footnotesize ESD, empirical standard deviation; Cover., empirical coverage of nominal 95\% intervals; Width, average interval width. Using the unrounded results, boldface within each overlap regime marks the smallest absolute bias, ESD, RMSE, and interval width, and coverage closest to 0.95. These are column-wise descriptors rather than an overall ranking; in particular, the narrow pooled intervals are invalid when coverage is far below 0.95. Arm-specific estimators use separate density scores; pooled estimators impose a common error law.
+\end{table}

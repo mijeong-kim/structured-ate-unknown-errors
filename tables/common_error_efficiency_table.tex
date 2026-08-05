@@ -1,0 +1,30 @@
+\begin{table}[H]
+\centering
+\caption{Common-error efficiency benchmark at $n=500$ over 1000 Monte Carlo replications under weak positivity.}
+\label{tab:common_error_efficiency}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc@{\hspace{6pt}}ccccc}
+\toprule
+& \multicolumn{5}{c}{Common heavy-tailed error} & \multicolumn{5}{c}{Common skewed-mixture error} \\
+\cmidrule(lr){2-6} \cmidrule(lr){7-11}
+Estimator & Bias & ESD & RMSE & Cover. & Width & Bias & ESD & RMSE & Cover. & Width \\
+\midrule
+Pooled common-error TMLE & 0.002 & 0.084 & 0.084 & 0.936 & 0.329 & 0.001 & 0.064 & 0.064 & 0.961 & 0.261 \\
+Pooled common-error plug-in (Kim) & \textbf{0.001} & \textbf{0.083} & \textbf{0.083} & 0.932 & \textbf{0.324} & \textbf{0.000} & \textbf{0.064} & \textbf{0.064} & \textbf{0.953} & \textbf{0.253} \\
+Arm-specific-error TMLE & 0.004 & 0.108 & 0.108 & 0.977 & 0.467 & 0.004 & 0.108 & 0.108 & 0.965 & 0.455 \\
+Arm-specific-error plug-in & 0.003 & 0.108 & 0.108 & 0.979 & 0.466 & 0.005 & 0.109 & 0.109 & 0.962 & 0.452 \\
+Gaussian OLS & 0.007 & 0.110 & 0.111 & 0.935 & 0.406 & 0.002 & 0.112 & 0.112 & 0.941 & 0.414 \\
+AIPW & 0.009 & 0.144 & 0.144 & 0.960 & 0.561 & 0.003 & 0.146 & 0.146 & 0.954 & 0.584 \\
+Entropy balancing & 0.007 & 0.118 & 0.118 & 0.937 & 0.426 & 0.002 & 0.117 & 0.117 & 0.936 & 0.435 \\
+DoubleML-IRM & 0.004 & 0.171 & 0.171 & \textbf{0.951} & 0.570 & -0.005 & 0.165 & 0.165 & 0.946 & 0.595 \\
+HAL-DR & 0.020 & 0.125 & 0.127 & 0.932 & 0.444 & 0.015 & 0.128 & 0.129 & 0.932 & 0.457 \\
+MA-DR & -0.026 & 0.164 & 0.166 & 0.910 & 0.554 & -0.033 & 0.170 & 0.173 & 0.890 & 0.587 \\
+BART & 0.046 & 0.126 & 0.134 & 0.929 & 0.485 & 0.049 & 0.120 & 0.130 & 0.943 & 0.496 \\
+Forest-based TMLE & 0.098 & 0.118 & 0.153 & 0.867 & 0.462 & 0.091 & 0.119 & 0.150 & 0.897 & 0.471 \\
+\bottomrule
+\end{tabular}%
+}
+\par\medskip
+\footnotesize ESD, empirical standard deviation; Cover., empirical coverage of nominal 95\% intervals; Width, average interval width. Using the unrounded results, boldface within each error regime marks the smallest absolute bias, ESD, RMSE, and interval width, and coverage closest to 0.95. These are column-wise descriptors rather than an overall ranking, and width must be interpreted together with coverage. The common-error estimators pool density-score information across treatment arms; the arm-specific estimators estimate the two error scores separately.
+\end{table}

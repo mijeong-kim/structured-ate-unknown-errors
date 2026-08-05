@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\caption{Randomized ACTG175 benchmark using week-20 CD4 count as the continuous outcome, comparing zidovudine monotherapy with the pooled alternative-therapy arms.}
+\label{tab:actg175_main}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Estimator & ATE & S.E. & 95\% CI & Width & Split s.d. \\
+\midrule
+Arm-specific-error TMLE & 49.836 & 5.404 & $(39.243,60.429)$ & 21.185 & 0.109 \\
+Arm-specific-error plug-in & 49.285 & 5.417 & $(38.668,59.902)$ & 21.235 & 0.156 \\
+Pooled common-error plug-in (Kim) & 49.062 & 4.971 & $(39.320,58.805)$ & 19.486 & 0.000 \\
+AIPW & 49.424 & 5.106 & $(39.416,59.431)$ & 20.015 & 0.000 \\
+Entropy balancing & 49.437 & 5.101 & $(39.440,59.434)$ & 19.994 & 0.000 \\
+DoubleML-IRM & 49.473 & 5.181 & $(39.318,59.628)$ & 20.310 & 0.216 \\
+HAL-DR & 49.711 & 5.069 & $(39.775,59.647)$ & 19.872 & 0.000 \\
+MA-DR & 49.664 & 3.382 & $(43.036,56.293)$ & 13.257 & 0.000 \\
+GAM-AIPW & 50.418 & 5.062 & $(40.496,60.340)$ & 19.843 & 0.000 \\
+NN-AIPW & 52.531 & 5.540 & $(41.672,63.391)$ & 21.719 & 2.701 \\
+BART plug-in & 50.206 & 6.688 & $(37.097,63.315)$ & 26.217 & 0.444 \\
+Forest-based TMLE & 51.439 & 5.202 & $(41.244,61.635)$ & 20.391 & 0.051 \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\footnotesize The trial-benchmark treatment indicator compares zidovudine monotherapy (25\% of the sample) with the pooled alternative-therapy arms (75\%). The arm-specific structured estimators use 10 repeated five-fold partitions; the common-error plug-in, AIPW, entropy balancing, HAL-DR, MA-DR, and GAM-AIPW use full-sample fits. Split s.d. tracks repeated-partition or repeated-run variability. Supplementary Table~S4 compares the cross-fitted and stabilized full-sample arm-specific fits.
+\end{table}

@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\caption{NSW empirical comparison using earnings in 1978 on the original dollar scale as the outcome.}
+\label{tab:nsw_main}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Estimator & ATE & S.E. & 95\% CI & Width & Split s.d. \\
+\midrule
+Arm-specific-error TMLE & 1829.559 & 753.418 & $(352.859,3306.258)$ & 2953.399 & 50.626 \\
+Arm-specific-error plug-in & 1751.654 & 803.404 & $(176.983,3326.326)$ & 3149.343 & 102.464 \\
+Common-error plug-in (Kim) & 1518.808 & 294.608 & $(941.376,2096.241)$ & 1154.865 & 35.777 \\
+AIPW & 1514.639 & 722.185 & $(99.156,2930.123)$ & 2830.967 & 167.127 \\
+Entropy balancing & 1470.278 & 641.545 & $(212.849,2727.706)$ & 2514.857 & 0.000 \\
+DoubleML-IRM & 1662.159 & 667.890 & $(353.095,2971.223)$ & 2618.128 & 34.406 \\
+HAL-DR & 1462.689 & 626.183 & $(235.370,2690.008)$ & 2454.639 & 0.000 \\
+MA-DR & 1599.951 & 759.114 & $(112.087,3087.814)$ & 2975.727 & 0.000 \\
+GAM-AIPW & 1463.446 & 646.503 & $(196.301,2730.592)$ & 2534.292 & 0.000 \\
+NN-AIPW & 1675.754 & 720.844 & $(262.900,3088.609)$ & 2825.709 & 208.392 \\
+BART plug-in & 1493.143 & 778.031 & $(-31.798,3018.085)$ & 3049.883 & 27.879 \\
+Forest-based TMLE & 1616.519 & 630.697 & $(380.352,2852.685)$ & 2472.334 & 5.453 \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\footnotesize The NSW illustration uses earnings in 1978 on the original dollar scale as the outcome. The arm-specific- and common-error structured estimators and AIPW are reported as averages over 10 repeated cross-fitting partitions, whereas entropy balancing, HAL-DR, MA-DR, and GAM-AIPW use full-sample nuisance fits. Split s.d. tracks repeated-splitting or repeated-run variability for the cross-fitted estimators, DoubleML-IRM, NN-AIPW, BART, and the forest-based TMLE benchmark.
+\end{table}

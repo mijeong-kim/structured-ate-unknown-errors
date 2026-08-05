@@ -1,0 +1,26 @@
+\begin{table}[H]
+\centering
+\caption{Sensitivity analysis for the ACTG175 benchmark using log-transformed week-20 CD4 count as the outcome.}
+\label{tab:actg175_log_sensitivity}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Estimator & ATE & S.E. & 95\% CI & Width & Split s.d. \\
+\midrule
+Arm-specific-error TMLE & 0.148 & 0.017 & $(0.113,0.182)$ & 0.068 & 0.000 \\
+Arm-specific-error plug-in & 0.146 & 0.017 & $(0.112,0.180)$ & 0.068 & 0.000 \\
+Pooled common-error plug-in (Kim) & 0.132 & 0.015 & $(0.104,0.161)$ & 0.057 & 0.000 \\
+AIPW & 0.149 & 0.017 & $(0.116,0.182)$ & 0.066 & 0.000 \\
+Entropy balancing & 0.149 & 0.017 & $(0.116,0.182)$ & 0.066 & 0.000 \\
+DoubleML-IRM & 0.148 & 0.017 & $(0.115,0.181)$ & 0.066 & 0.001 \\
+HAL-DR & 0.153 & 0.016 & $(0.121,0.184)$ & 0.063 & 0.000 \\
+MA-DR & 0.148 & 0.017 & $(0.114,0.182)$ & 0.067 & 0.000 \\
+GAM-AIPW & 0.155 & 0.016 & $(0.123,0.187)$ & 0.064 & 0.000 \\
+NN-AIPW & 0.160 & 0.017 & $(0.126,0.194)$ & 0.069 & 0.013 \\
+BART plug-in & 0.152 & 0.018 & $(0.116,0.189)$ & 0.072 & 0.002 \\
+Forest-based TMLE & 0.158 & 0.017 & $(0.125,0.191)$ & 0.066 & 0.000 \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\footnotesize This supplementary table reports the same estimator set as Table~\ref{tab:actg175_main}, but on the log-CD4 scale. Its purpose is to show that the qualitative treatment signal and the close agreement between the targeted and untargeted structured estimators persist on a more nearly symmetric outcome scale.
+\end{table}

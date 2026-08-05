@@ -1,0 +1,26 @@
+\begin{table}[H]
+\centering
+\caption{Direct within-arm error-shape violation at $n=500$ over 1000 Monte Carlo replications under weak positivity.}
+\label{tab:within_arm_shape_violation}
+\scriptsize
+\begin{tabular}{lccccc}
+\toprule
+Estimator & Bias & ESD & RMSE & Cover. & Width \\
+\midrule
+Arm-specific-error TMLE & 0.074 & 0.112 & 0.134 & 0.917 & 0.467 \\
+Arm-specific-error plug-in & 0.064 & 0.105 & 0.123 & \textbf{0.947} & 0.462 \\
+Pooled common-error TMLE & -0.003 & 0.080 & 0.080 & 0.958 & 0.326 \\
+Pooled common-error plug-in (Kim) & -0.004 & \textbf{0.079} & \textbf{0.079} & 0.946 & \textbf{0.308} \\
+Gaussian OLS & -0.001 & 0.110 & 0.110 & 0.936 & 0.411 \\
+AIPW & \textbf{0.000} & 0.144 & 0.144 & 0.963 & 0.565 \\
+Entropy balancing & -0.001 & 0.116 & 0.116 & 0.939 & 0.428 \\
+DoubleML-IRM & -0.005 & 0.162 & 0.162 & 0.958 & 0.571 \\
+HAL-DR & 0.012 & 0.124 & 0.124 & 0.933 & 0.447 \\
+MA-DR & -0.038 & 0.182 & 0.186 & 0.908 & 0.573 \\
+BART & 0.040 & 0.122 & 0.129 & 0.942 & 0.492 \\
+Forest-based TMLE & 0.089 & 0.116 & 0.146 & 0.898 & 0.466 \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\footnotesize ESD, empirical standard deviation; Cover., empirical coverage of nominal 95\% intervals; Width, average interval width. Using the unrounded results, boldface marks the smallest absolute bias, ESD, RMSE, and interval width, and coverage closest to 0.95. This experiment deliberately violates the assumption that the error law is constant across covariate strata within each treatment arm; boldface therefore summarizes numerical performance and does not indicate model validity.
+\end{table}

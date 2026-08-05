@@ -1,0 +1,18 @@
+\begin{table}[H]
+\centering
+\caption{ACTG175 implementation sensitivity for the treatment-specific structured estimators.}
+\label{tab:actg175_implementation_sensitivity}
+\small
+\begin{tabular}{llccccc}
+\toprule
+Estimator & Implementation & ATE & S.E. & 95\% CI & Width & Split s.d. \\
+\midrule
+TMLE & Repeated cross-fitted & 49.836 & 5.404 & $(39.243,60.429)$ & 21.185 & 0.109 \\
+TMLE & Stabilized full-sample & 49.815 & 5.250 & $(39.525,60.105)$ & 20.581 & 0.000 \\
+Plug-in & Repeated cross-fitted & 49.285 & 5.417 & $(38.668,59.902)$ & 21.235 & 0.156 \\
+Plug-in & Stabilized full-sample & 49.246 & 5.255 & $(38.947,59.545)$ & 20.599 & 0.000 \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\footnotesize Repeated cross-fitting uses 10 independent five-fold partitions and the guarded repeated-split variance in Section~4. The stabilized implementation fits the fixed low-dimensional mean and one-dimensional arm-specific error scores once on the full sample. The close estimates support numerical stability in this benchmark, but only the cross-fitted estimator is covered by Theorem~4.1; the full-sample row is an implementation sensitivity analysis rather than a separate asymptotic claim.
+\end{table}
