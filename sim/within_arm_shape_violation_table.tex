@@ -1,26 +1,27 @@
-\begin{table}[H]
-\centering
-\caption{Direct within-arm error-shape violation at $n=500$ over 1000 Monte Carlo replications under weak positivity.}
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\caption{Within-arm error-shape violation at $n=500$ over 1000 replications.}
 \label{tab:within_arm_shape_violation}
-\scriptsize
-\begin{tabular}{lccccc}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
 \toprule
-Estimator & Bias & ESD & RMSE & Cover. & Width \\
+Estimator & Bias & ESD & RMSE & Cover. & Width & \parbox[b]{4em}{\centering Conv. (\%)\strut} \\
 \midrule
-Arm-specific-error TMLE & 0.074 & 0.112 & 0.134 & 0.917 & 0.467 \\
-Arm-specific-error plug-in & 0.064 & 0.105 & 0.123 & \textbf{0.947} & 0.462 \\
-Pooled common-error TMLE & -0.003 & 0.080 & 0.080 & 0.958 & 0.326 \\
-Pooled common-error plug-in (Kim) & -0.004 & \textbf{0.079} & \textbf{0.079} & 0.946 & \textbf{0.308} \\
-Gaussian OLS & -0.001 & 0.110 & 0.110 & 0.936 & 0.411 \\
-AIPW & \textbf{0.000} & 0.144 & 0.144 & 0.963 & 0.565 \\
-Entropy balancing & -0.001 & 0.116 & 0.116 & 0.939 & 0.428 \\
-DoubleML-IRM & -0.005 & 0.162 & 0.162 & 0.958 & 0.571 \\
-HAL-DR & 0.012 & 0.124 & 0.124 & 0.933 & 0.447 \\
-MA-DR & -0.038 & 0.182 & 0.186 & 0.908 & 0.573 \\
-BART & 0.040 & 0.122 & 0.129 & 0.942 & 0.492 \\
-Forest-based TMLE & 0.089 & 0.116 & 0.146 & 0.898 & 0.466 \\
-\bottomrule
-\end{tabular}
-\par\medskip
-\footnotesize ESD, empirical standard deviation; Cover., empirical coverage of nominal 95\% intervals; Width, average interval width. Using the unrounded results, boldface marks the smallest absolute bias, ESD, RMSE, and interval width, and coverage closest to 0.95. This experiment deliberately violates the assumption that the error law is constant across covariate strata within each treatment arm; boldface therefore summarizes numerical performance and does not indicate model validity.
+\multicolumn{7}{l}{\textit{Within-arm shape violation}} \\
+Arm plug-in & 0.068 & 0.105 & 0.125 & 0.941 & 0.469 & 100.0 \\
+Arm targeted-score & 0.074 & 0.112 & 0.134 & 0.927 & 0.476 & 100.0 \\
+Arm one-step & 0.082 & 0.116 & 0.142 & 0.899 & 0.467 & -- \\
+Pooled plug-in & -0.004 & \textbf{0.079} & \textbf{0.079} & 0.991 & 0.430 & 100.0 \\
+Pooled targeted-score & -0.001 & 0.085 & 0.085 & 0.993 & 0.448 & 100.0 \\
+OLS-HC3 & -0.001 & 0.110 & 0.110 & \textbf{0.949} & 0.432 & -- \\
+AIPW & \textbf{0.000} & 0.144 & 0.144 & 0.963 & 0.565 & -- \\
+Entropy balancing & -0.001 & 0.116 & 0.116 & 0.939 & \textbf{0.428} & -- \\
+DoubleML-IRM & -0.005 & 0.162 & 0.162 & 0.958 & 0.571 & -- \\
+HAL-DR & 0.012 & 0.124 & 0.124 & 0.933 & 0.447 & -- \\
+MA-DR & -0.038 & 0.182 & 0.186 & 0.946 & 0.597 & -- \\
+BART & 0.035 & 0.117 & 0.122 & 0.957 & 0.492 & -- \\
+Forest-based TMLE & 0.095 & 0.115 & 0.149 & 0.879 & 0.464 & -- \\
+\bottomrule\end{tabular*}
+\par\medskip\footnotesize
+Each scenario uses $n=500$ and 1000 datasets; structured procedures share five repeated five-fold partitions. Conv.: percentage of datasets whose 25 iterative training fits all meet $10^{-6}$; a dash denotes a procedure without this root criterion. The final solver adds centered continuation only to unresolved full-score plug-in fits. Finite failed outputs remain in every performance metric; see Table~S11 for failure-aware sensitivities. Bias MCSE is ESD/$\sqrt{1000}$; coverage MCSE is at most $0.016$. OLS-HC3 includes population-ATE uncertainty. Enlarged external computational budgets are documented in Supplementary Section 2. Boldface identifies the best displayed metric, not overall inferential superiority.
 \end{table}

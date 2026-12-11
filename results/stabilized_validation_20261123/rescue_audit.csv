@@ -1,0 +1,3 @@
+"estimator","attempted_rescues","accepted","rescued_to_tolerance","median_evaluations","p95_evaluations","retry_count","maximum_residual"
+"Arm plug-in",10915,10915,10906,100,132,17,0.00665921379907947
+"Pooled plug-in",823,823,764,148,879,69,0.0214188522429366

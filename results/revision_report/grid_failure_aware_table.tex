@@ -1,0 +1,36 @@
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\caption{Expanded-grid failure-aware sensitivity: joint convergence and interval inclusion (top), conditional RMSE (bottom).}
+\label{tab:revision_grid_failure_aware}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Design & $n$ & $p$ & Arm PL & Arm TS & Pool PL & Pool TS \\
+\midrule
+Common heavy tail & 250 & 0.20 & \shortstack{0.981\\0.192} & \shortstack{0.976\\0.193} & \shortstack{0.987\\0.152} & \shortstack{0.994\\0.158} \\
+Common heavy tail & 250 & 0.40 & \shortstack{0.991\\0.143} & \shortstack{0.991\\0.148} & \shortstack{0.997\\0.117} & \shortstack{0.996\\0.118} \\
+Common heavy tail & 250 & 0.75 & \shortstack{0.989\\0.165} & \shortstack{0.990\\0.168} & \shortstack{0.995\\0.132} & \shortstack{0.998\\0.136} \\
+Common heavy tail & 500 & 0.20 & \shortstack{0.986\\0.132} & \shortstack{0.984\\0.136} & \shortstack{0.993\\0.101} & \shortstack{0.992\\0.105} \\
+Common heavy tail & 500 & 0.40 & \shortstack{0.973\\0.105} & \shortstack{0.969\\0.110} & \shortstack{0.988\\0.086} & \shortstack{0.988\\0.088} \\
+Common heavy tail & 500 & 0.75 & \shortstack{0.980\\0.126} & \shortstack{0.977\\0.127} & \shortstack{0.990\\0.097} & \shortstack{0.989\\0.099} \\
+Common heavy tail & 1000 & 0.20 & \shortstack{0.973\\0.088} & \shortstack{0.969\\0.092} & \shortstack{0.985\\0.069} & \shortstack{0.982\\0.070} \\
+Common heavy tail & 1000 & 0.40 & \shortstack{0.967\\0.074} & \shortstack{0.962\\0.076} & \shortstack{0.982\\0.059} & \shortstack{0.979\\0.060} \\
+Common heavy tail & 1000 & 0.75 & \shortstack{0.976\\0.081} & \shortstack{0.971\\0.083} & \shortstack{0.988\\0.065} & \shortstack{0.986\\0.066} \\
+\midrule
+Arm shape & 250 & 0.20 & \shortstack{0.988\\0.171} & \shortstack{0.951\\0.181} & \shortstack{0.941\\0.286} & \shortstack{0.986\\0.222} \\
+Arm shape & 250 & 0.40 & \shortstack{0.987\\0.146} & \shortstack{0.984\\0.155} & \shortstack{0.799\\0.295} & \shortstack{0.921\\0.238} \\
+Arm shape & 250 & 0.75 & \shortstack{0.995\\0.167} & \shortstack{0.989\\0.177} & \shortstack{0.847\\0.300} & \shortstack{0.914\\0.257} \\
+Arm shape & 500 & 0.20 & \shortstack{0.986\\0.121} & \shortstack{0.987\\0.130} & \shortstack{0.634\\0.283} & \shortstack{0.800\\0.236} \\
+Arm shape & 500 & 0.40 & \shortstack{0.973\\0.104} & \shortstack{0.965\\0.111} & \shortstack{0.274\\0.285} & \shortstack{0.490\\0.245} \\
+Arm shape & 500 & 0.75 & \shortstack{0.988\\0.112} & \shortstack{0.987\\0.116} & \shortstack{0.291\\0.293} & \shortstack{0.442\\0.258} \\
+Arm shape & 1000 & 0.20 & \shortstack{0.972\\0.087} & \shortstack{0.965\\0.091} & \shortstack{0.088\\0.280} & \shortstack{0.190\\0.249} \\
+Arm shape & 1000 & 0.40 & \shortstack{0.965\\0.072} & \shortstack{0.957\\0.075} & \shortstack{0.009\\0.284} & \shortstack{0.033\\0.256} \\
+Arm shape & 1000 & 0.75 & \shortstack{0.972\\0.083} & \shortstack{0.967\\0.087} & \shortstack{0.024\\0.290} & \shortstack{0.052\\0.265} \\
+\midrule
+RCT shift & 500 & 0.20 & \shortstack{0.959\\0.112} & \shortstack{0.960\\0.113} & \shortstack{0.990\\0.081} & \shortstack{0.987\\0.082} \\
+RCT shift & 500 & 0.40 & \shortstack{0.949\\0.099} & \shortstack{0.954\\0.100} & \shortstack{0.991\\0.074} & \shortstack{0.987\\0.070} \\
+RCT shift & 500 & 0.75 & \shortstack{0.954\\0.105} & \shortstack{0.953\\0.106} & \shortstack{0.992\\0.080} & \shortstack{0.990\\0.080} \\
+\bottomrule\end{tabular*}
+\par\medskip\footnotesize
+The upper number counts an analysis as successful only if all 25 training fits converge and the returned interval includes the true ATE, divided by 1000 attempted datasets. It is a joint computational/inferential outcome, not coverage conditional on successful fitting. The lower number is RMSE among that estimator's complete datasets; selections differ by estimator and may favor easier datasets. It must not replace the unfiltered comparison. Raw-output RMSE and coverage are in Tables S6--S8; convergence percentages are in Table S9.
+\end{table}

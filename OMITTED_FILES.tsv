@@ -1,0 +1,7 @@
+path	bytes	reason
+results/stabilized_all_20261123/revision_production/raw_checked.csv	21782941	Replication-level archive; retained in complete release
+results/stabilized_all_20261123/revision_refresh/raw_checked.csv	11104283	Replication-level archive; retained in complete release
+results/stabilized_all_20261123/integrity.csv	4799920	Per-dataset hash and cache provenance; retained in complete release
+sim/common_error_efficiency_n500_mc1000_raw.csv	3056788	Legacy replication inputs; retained in complete release
+sim/treatment_overlap_n500_mc1000_raw.csv	5844606	Legacy replication inputs; retained in complete release
+sim/within_arm_shape_violation_n500_mc1000_raw.csv	1534230	Legacy replication inputs; retained in complete release

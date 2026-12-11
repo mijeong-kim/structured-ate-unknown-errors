@@ -1,0 +1,39 @@
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\caption{Randomized constant-shift benchmark at $n=500$: 1000 replications at each treatment share.}
+\label{tab:revision_rct}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rlrrrrrr@{}}
+\toprule
+$p$ & Estimator & Bias & ESD & RMSE & Cover. & Width & \parbox[b]{4em}{\centering Conv. (\%)\strut} \\
+\midrule
+0.20 & Arm plug-in & 0.001 & 0.112 & 0.112 & 0.959 & 0.450 & 100.0 \\
+0.20 & Arm targeted-score & 0.001 & 0.113 & 0.113 & 0.960 & 0.451 & 100.0 \\
+0.20 & Arm one-step & 0.001 & 0.113 & 0.113 & 0.956 & 0.450 & -- \\
+0.20 & Pooled plug-in & 0.000 & 0.081 & 0.081 & 0.990 & 0.439 & 100.0 \\
+0.20 & Pooled targeted-score & -0.003 & 0.125 & 0.125 & 0.987 & 0.438 & 99.9 \\
+0.20 & OLS-HC3 & 0.001 & 0.112 & 0.112 & 0.955 & 0.436 & -- \\
+0.20 & AIPW & 0.001 & 0.114 & 0.114 & 0.968 & 0.475 & -- \\
+0.20 & Athey EIF & -0.003 & 0.155 & 0.155 & 0.944 & 0.594 & -- \\
+\midrule
+0.40 & Arm plug-in & -0.004 & 0.099 & 0.099 & 0.949 & 0.371 & 100.0 \\
+0.40 & Arm targeted-score & -0.004 & 0.100 & 0.100 & 0.954 & 0.372 & 100.0 \\
+0.40 & Arm one-step & -0.004 & 0.100 & 0.100 & 0.953 & 0.371 & -- \\
+0.40 & Pooled plug-in & -0.002 & 0.074 & 0.074 & 0.991 & 0.360 & 100.0 \\
+0.40 & Pooled targeted-score & -0.001 & 0.075 & 0.075 & 0.988 & 0.357 & 99.9 \\
+0.40 & OLS-HC3 & -0.004 & 0.100 & 0.100 & 0.948 & 0.361 & -- \\
+0.40 & AIPW & -0.004 & 0.101 & 0.101 & 0.947 & 0.369 & -- \\
+0.40 & Athey EIF & 0.002 & 0.127 & 0.127 & 0.933 & 0.484 & -- \\
+\midrule
+0.75 & Arm plug-in & -0.002 & 0.105 & 0.105 & 0.954 & 0.410 & 100.0 \\
+0.75 & Arm targeted-score & -0.002 & 0.106 & 0.106 & 0.953 & 0.411 & 100.0 \\
+0.75 & Arm one-step & -0.002 & 0.106 & 0.106 & 0.953 & 0.410 & -- \\
+0.75 & Pooled plug-in & -0.004 & 0.080 & 0.080 & 0.992 & 0.397 & 100.0 \\
+0.75 & Pooled targeted-score & -0.004 & 0.080 & 0.080 & 0.990 & 0.398 & 100.0 \\
+0.75 & OLS-HC3 & -0.002 & 0.105 & 0.105 & 0.948 & 0.398 & -- \\
+0.75 & AIPW & -0.001 & 0.106 & 0.106 & 0.959 & 0.420 & -- \\
+0.75 & Athey EIF & -0.004 & 0.147 & 0.147 & 0.943 & 0.547 & -- \\
+\bottomrule\end{tabular*}
+\par\medskip\footnotesize
+The true ATE and constant shift are $0.75$. The prognostic mean is linear in the four covariates and the common error is standardized $t_3$. Athey EIF uses the official parTreat implementation on marginal outcomes, with the larger arm as the density reference and treatment orientation restored. It does not receive covariates; precision differences therefore include covariate adjustment, not just error-score algorithms. Finite failed solves are retained and their convergence rate is shown.
+\end{table}

@@ -1,0 +1,28 @@
+\begin{table}[!htbp]
+\centering\small
+\caption{Maternal smoking and infant birthweight in grams ($n=4642$; 864 smokers, 3778 nonsmokers).}
+\label{tab:birthweight_main}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Estimator & ATE & S.E. & 95\% interval & Width & Split s.d. & Conv. \\
+\midrule
+Arm plug-in & -245.140 & 22.456 & $(-289.154,-201.126)$ & 88.029 & 0.310 & 50/50 \\
+Arm targeted-score & -246.933 & 22.455 & $(-290.944,-202.922)$ & 88.022 & 0.337 & 50/50 \\
+Arm one-step & -247.041 & 22.455 & $(-291.052,-203.030)$ & 88.022 & 0.365 & -- \\
+Pooled plug-in & -240.015 & 21.671 & $(-282.489,-197.541)$ & 84.949 & 0.577 & 50/50 \\
+Pooled targeted-score & -244.577 & 21.583 & $(-286.881,-202.273)$ & 84.607 & 0.523 & 50/50 \\
+OLS-HC3 & -254.386 & 23.634 & $(-300.709,-208.062)$ & 92.646 & -- & -- \\
+Matched-basis AIPW & -254.493 & 25.972 & $(-305.398,-203.587)$ & 101.811 & 0.303 & -- \\
+AIPW & -242.398 & 26.093 & $(-293.541,-191.256)$ & 102.285 & 0.496 & -- \\
+Entropy balancing & -242.868 & 28.577 & $(-298.878,-186.858)$ & 112.021 & 0.000 & -- \\
+DoubleML-IRM & -246.671 & 24.088 & $(-293.885,-199.458)$ & 94.427 & 2.383 & -- \\
+HAL-DR & -241.556 & 32.660 & $(-305.570,-177.543)$ & 128.027 & 0.000 & -- \\
+MA-DR & -243.941 & 27.391 & $(-297.627,-190.254)$ & 107.373 & 0.000 & -- \\
+GAM-AIPW & -243.263 & 36.661 & $(-315.118,-171.407)$ & 143.711 & 1.544 & -- \\
+NN-AIPW & -237.750 & 30.384 & $(-297.302,-178.197)$ & 119.106 & 5.289 & -- \\
+BART & -241.422 & 25.987 & $(-292.356,-190.488)$ & 101.868 & 1.001 & -- \\
+Forest-based TMLE & -240.666 & 30.421 & $(-300.292,-181.040)$ & 119.252 & 0.203 & -- \\
+\bottomrule\end{tabular*}
+\par\medskip\footnotesize
+The five structured procedures, matched-basis AIPW, separate-arm AIPW (labeled AIPW), and GAM-AIPW use the same 10 repetitions of five-fold cross-fitting. Conv. counts training fits meeting $10^{-10}$, out of $10\times5=50$ per iterative procedure; $50/50$ means all 50 fits converge. For one-step and external learners, a dash indicates that this score-equation criterion is not applicable, not a convergence failure. OLS-HC3 and matched-basis AIPW share the structured mean basis. Other learners retain their specified fitting schemes. DoubleML uses ten partitions; BART uses five fits with 1000 retained draws after 500 burn-in draws; forest uses five 2000-tree fits; MA-DR uses 200 model-averaging and 200 bootstrap draws. BART uncertainty is posterior-based. Forest reported low propensity estimates (about 0.028). Split s.d. is partition or repeated-fit variation, not the final sampling standard error; a dash for full-sample OLS means not applicable. Structured and cross-fitted AIPW intervals include between-partition variation. No unadjusted randomized marginal-shift estimator is reported for this observational contrast. Narrower intervals alone do not establish valid coverage.
+\end{table}

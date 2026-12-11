@@ -1,0 +1,5 @@
+estimator,cells,min_before,min_after,max_after,failed_datasets_before,failed_datasets_after,min_rmse_reduction,max_rmse_reduction
+Arm plug-in,28,0.038,0.984,1,4495,40,-0.0408017060208038,14.8357440914002
+Arm targeted-score,28,0.953,0.953,1,77,77,0,0
+Pooled plug-in,28,0.67,0.965,1,1023,68,-0.909266527352584,10.4140301652109
+Pooled targeted-score,28,0.99,0.99,1,19,19,0,0

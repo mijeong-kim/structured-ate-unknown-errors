@@ -1,26 +1,27 @@
-\begin{table}[t]
-\centering
-\caption{Randomized ACTG175 benchmark using week-20 CD4 count as the continuous outcome, comparing zidovudine monotherapy with the pooled alternative-therapy arms.}
+\begin{table}[!htbp]
+\centering\small
+\caption{ACTG175 week-20 CD4 analysis ($n=2139$). Structured estimates and AIPW use ten repeated five-fold partitions.}
 \label{tab:actg175_main}
-\small
-\begin{tabular}{lccccc}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
 \toprule
-Estimator & ATE & S.E. & 95\% CI & Width & Split s.d. \\
+Estimator & ATE & S.E. & 95\% CI & Width & Split s.d. & Conv. \\
 \midrule
-Arm-specific-error TMLE & 49.836 & 5.404 & $(39.243,60.429)$ & 21.185 & 0.109 \\
-Arm-specific-error plug-in & 49.285 & 5.417 & $(38.668,59.902)$ & 21.235 & 0.156 \\
-Pooled common-error plug-in (Kim) & 49.062 & 4.971 & $(39.320,58.805)$ & 19.486 & 0.000 \\
-AIPW & 49.424 & 5.106 & $(39.416,59.431)$ & 20.015 & 0.000 \\
-Entropy balancing & 49.437 & 5.101 & $(39.440,59.434)$ & 19.994 & 0.000 \\
-DoubleML-IRM & 49.473 & 5.181 & $(39.318,59.628)$ & 20.310 & 0.216 \\
-HAL-DR & 49.711 & 5.069 & $(39.775,59.647)$ & 19.872 & 0.000 \\
-MA-DR & 49.664 & 3.382 & $(43.036,56.293)$ & 13.257 & 0.000 \\
-GAM-AIPW & 50.418 & 5.062 & $(40.496,60.340)$ & 19.843 & 0.000 \\
-NN-AIPW & 52.531 & 5.540 & $(41.672,63.391)$ & 21.719 & 2.701 \\
-BART plug-in & 50.206 & 6.688 & $(37.097,63.315)$ & 26.217 & 0.444 \\
-Forest-based TMLE & 51.439 & 5.202 & $(41.244,61.635)$ & 20.391 & 0.051 \\
-\bottomrule
-\end{tabular}
-\par\medskip
-\footnotesize The trial-benchmark treatment indicator compares zidovudine monotherapy (25\% of the sample) with the pooled alternative-therapy arms (75\%). The arm-specific structured estimators use 10 repeated five-fold partitions; the common-error plug-in, AIPW, entropy balancing, HAL-DR, MA-DR, and GAM-AIPW use full-sample fits. Split s.d. tracks repeated-partition or repeated-run variability. Supplementary Table~S4 compares the cross-fitted and stabilized full-sample arm-specific fits.
+Arm plug-in & 49.260 & 5.424 & $(38.628,59.891)$ & 21.263 & 0.124 & 50/50 \\
+Arm targeted-score & 49.894 & 5.403 & $(39.304,60.483)$ & 21.179 & 0.118 & 50/50 \\
+Arm one-step & 49.954 & 5.431 & $(39.310,60.598)$ & 21.288 & 0.124 & -- \\
+Pooled plug-in & 39.487 & 5.955 & $(27.815,51.160)$ & 23.345 & 0.184 & 50/50 \\
+Pooled targeted-score & 39.648 & 5.962 & $(27.961,51.334)$ & 23.373 & 0.167 & 50/50 \\
+AIPW & 49.593 & 5.355 & $(39.097,60.089)$ & 20.992 & 0.658 & -- \\
+Entropy balancing & 49.437 & 5.101 & $(39.439,59.434)$ & 19.994 & 0.000 & -- \\
+DoubleML-IRM & 49.079 & 5.199 & $(38.890,59.269)$ & 20.379 & 0.402 & -- \\
+HAL-DR & 49.711 & 5.076 & $(39.763,59.660)$ & 19.897 & 0.000 & -- \\
+MA-DR & 49.664 & 4.909 & $(40.042,59.287)$ & 19.245 & 0.000 & -- \\
+GAM-AIPW & 50.418 & 5.062 & $(40.496,60.340)$ & 19.843 & 0.000 & -- \\
+NN-AIPW & 51.355 & 5.814 & $(39.960,62.750)$ & 22.789 & 3.335 & -- \\
+BART & 50.197 & 6.480 & $(37.497,62.897)$ & 25.400 & 0.489 & -- \\
+Forest-based TMLE & 52.160 & 5.124 & $(42.117,62.202)$ & 20.085 & 0.037 & -- \\
+Athey EIF (shift) & 40.760 & 6.673 & $(27.680,53.839)$ & 26.159 & 0.000 & -- \\
+\bottomrule\end{tabular*}
+\par\medskip\footnotesize
+Conv.: training fits meeting the score tolerance $10^{-10}$, out of $10\times5=50$ fits per procedure from 10 repetitions of five-fold cross-fitting; $50/50$ means all 50 fits converge. $^{*}$ marks an estimator with at least one nonconverged fit, whose returned values remain in the summary. For the analytic one-step and external benchmarks, a dash indicates that this score-equation criterion is not applicable, not a convergence failure. The four iterative structured procedures use the same folds and OLS starts; all structured intervals include between-partition variability. External learners retain their method-native fitting schemes. Athey EIF imposes a marginal-shift restriction and is a sensitivity analysis, not a verified unrestricted ATE estimate. Split s.d. is partition or repeated-run variability, not the final sampling standard error.
 \end{table}

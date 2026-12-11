@@ -1,30 +1,42 @@
-\begin{table}[H]
-\centering
-\caption{Treatment-specific scale simulation at $n=500$ over 1000 Monte Carlo replications under strong overlap and weak positivity.}
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\caption{Treatment-specific scale sensitivity at $n=500$ over 1000 replications.}
 \label{tab:treatment_specific_scale}
-\scriptsize
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lccccc@{\hspace{6pt}}ccccc}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
 \toprule
-& \multicolumn{5}{c}{Strong overlap} & \multicolumn{5}{c}{Weak positivity} \\
-\cmidrule(lr){2-6} \cmidrule(lr){7-11}
-Estimator & Bias & ESD & RMSE & Cover. & Width & Bias & ESD & RMSE & Cover. & Width \\
+Estimator & Bias & ESD & RMSE & Cover. & Width & \parbox[b]{4em}{\centering Conv. (\%)\strut} \\
 \midrule
-Arm-specific-error TMLE & 0.006 & 0.149 & 0.149 & 0.971 & 0.592 & -0.007 & 0.157 & 0.158 & 0.976 & 0.659 \\
-Arm-specific-error plug-in & 0.006 & 0.154 & 0.154 & 0.974 & 0.591 & -0.006 & 0.152 & 0.152 & 0.976 & 0.658 \\
-Pooled common-error TMLE & 0.004 & 0.112 & 0.112 & 0.925 & 0.404 & -0.008 & 0.128 & 0.128 & 0.909 & 0.442 \\
-Pooled common-error plug-in (Kim) & 0.003 & 0.112 & 0.111 & 0.919 & 0.392 & -0.008 & 0.129 & 0.129 & 0.902 & 0.431 \\
-Gaussian OLS & 0.008 & 0.140 & 0.140 & 0.911 & 0.468 & -0.004 & 0.158 & 0.158 & 0.899 & 0.520 \\
-AIPW & 0.010 & 0.142 & 0.142 & 0.972 & 0.591 & -0.005 & 0.202 & 0.202 & 0.978 & 0.858 \\
-Entropy balancing & 0.009 & 0.142 & 0.142 & 0.963 & 0.552 & -0.005 & 0.165 & 0.165 & 0.948 & 0.614 \\
-DoubleML-IRM & 0.010 & 0.144 & 0.145 & 0.962 & 0.573 & -0.011 & 0.259 & 0.259 & 0.969 & 0.878 \\
-HAL-DR & 0.017 & 0.143 & 0.143 & 0.954 & 0.543 & 0.009 & 0.178 & 0.179 & 0.941 & 0.655 \\
-MA-DR & 0.011 & 0.142 & 0.142 & 0.935 & 0.545 & -0.034 & 0.223 & 0.225 & 0.926 & 0.770 \\
-BART & 0.025 & 0.151 & 0.153 & 0.929 & 0.550 & 0.034 & 0.174 & 0.177 & 0.909 & 0.607 \\
-Forest-based TMLE & 0.054 & 0.149 & 0.159 & 0.937 & 0.574 & 0.087 & 0.167 & 0.189 & 0.919 & 0.654 \\
-\bottomrule
-\end{tabular}%
-}
-\par\medskip
-\footnotesize ESD, empirical standard deviation; Cover., empirical coverage of nominal 95\% intervals; Width, average interval width. Arm-specific estimators use separate density scores; pooled estimators impose a common error law.
+\multicolumn{7}{l}{\textit{Scale / strong overlap}} \\
+Arm plug-in & 0.006 & 0.137 & 0.137 & 0.980 & 0.611 & 99.8 \\
+Arm targeted-score & 0.006 & 0.149 & 0.149 & 0.975 & 0.608 & 100.0 \\
+Arm one-step & 0.006 & 0.152 & 0.152 & 0.974 & 0.606 & -- \\
+Pooled plug-in & \textbf{0.003} & 0.112 & 0.112 & 0.958 & \textbf{0.454} & 99.9 \\
+Pooled targeted-score & 0.004 & \textbf{0.110} & \textbf{0.110} & 0.972 & 0.455 & 100.0 \\
+OLS-HC3 & 0.008 & 0.140 & 0.140 & 0.970 & 0.560 & -- \\
+AIPW & 0.010 & 0.142 & 0.142 & 0.972 & 0.591 & -- \\
+Entropy balancing & 0.009 & 0.142 & 0.142 & 0.963 & 0.552 & -- \\
+DoubleML-IRM & 0.010 & 0.144 & 0.145 & 0.962 & 0.573 & -- \\
+HAL-DR & 0.017 & 0.143 & 0.143 & \textbf{0.954} & 0.543 & -- \\
+MA-DR & 0.011 & 0.142 & 0.142 & 0.959 & 0.563 & -- \\
+BART & 0.019 & 0.151 & 0.152 & 0.931 & 0.530 & -- \\
+Forest-based TMLE & 0.059 & 0.147 & 0.159 & 0.938 & 0.575 & -- \\
+\midrule
+\multicolumn{7}{l}{\textit{Scale / weak positivity}} \\
+Arm plug-in & -0.005 & 0.145 & 0.145 & 0.979 & 0.679 & 99.9 \\
+Arm targeted-score & -0.007 & 0.157 & 0.157 & 0.975 & 0.672 & 100.0 \\
+Arm one-step & -0.008 & 0.160 & 0.160 & 0.971 & 0.671 & -- \\
+Pooled plug-in & -0.008 & 0.130 & 0.130 & 0.941 & 0.505 & 99.8 \\
+Pooled targeted-score & -0.006 & \textbf{0.127} & \textbf{0.127} & \textbf{0.950} & \textbf{0.502} & 100.0 \\
+OLS-HC3 & \textbf{-0.004} & 0.158 & 0.158 & 0.959 & 0.613 & -- \\
+AIPW & -0.005 & 0.202 & 0.202 & 0.978 & 0.858 & -- \\
+Entropy balancing & -0.005 & 0.165 & 0.165 & 0.948 & 0.614 & -- \\
+DoubleML-IRM & -0.011 & 0.259 & 0.259 & 0.969 & 0.878 & -- \\
+HAL-DR & 0.009 & 0.178 & 0.179 & 0.941 & 0.655 & -- \\
+MA-DR & -0.034 & 0.223 & 0.225 & 0.954 & 0.795 & -- \\
+BART & 0.022 & 0.182 & 0.183 & 0.904 & 0.592 & -- \\
+Forest-based TMLE & 0.093 & 0.168 & 0.191 & 0.909 & 0.653 & -- \\
+\bottomrule\end{tabular*}
+\par\medskip\footnotesize
+Each scenario uses $n=500$ and 1000 datasets; structured procedures share five repeated five-fold partitions. Conv.: percentage of datasets whose 25 iterative training fits all meet $10^{-6}$; a dash denotes a procedure without this root criterion. The final solver adds centered continuation only to unresolved full-score plug-in fits. Finite failed outputs remain in every performance metric; see Table~S11 for failure-aware sensitivities. Bias MCSE is ESD/$\sqrt{1000}$; coverage MCSE is at most $0.016$. OLS-HC3 includes population-ATE uncertainty. Enlarged external computational budgets are documented in Supplementary Section 2. Boldface identifies the best displayed metric, not overall inferential superiority.
 \end{table}

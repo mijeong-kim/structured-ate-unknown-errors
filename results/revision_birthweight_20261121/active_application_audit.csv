@@ -1,0 +1,16 @@
+"application","estimator","method","folds","converged","converged_1e8","rescue","median_updates","max_residual","max_condition","median_epsilon"
+"ACTG175","Arm one-step","one_step",50,0,0,0,1,6.51383478526853e-05,261.554355461617,NA
+"ACTG175_log","Arm one-step","one_step",50,0,0,0,1,0.0147231512302441,220.395212064901,NA
+"Birthweight","Arm one-step","one_step",50,0,0,0,1,5.04395692536291e-06,91.5879745183443,NA
+"ACTG175","Arm plug-in","plugin",50,50,50,100,15,6.64681044010777e-13,264.296309494255,NA
+"ACTG175_log","Arm plug-in","plugin",50,46,50,100,14,2.13403289568074e-10,218.681329536506,NA
+"Birthweight","Arm plug-in","plugin",50,50,50,0,9,9.68095720916891e-11,91.684400615351,NA
+"ACTG175","Arm targeted-score","targeted",50,50,50,0,5,9.73540728623477e-11,278.073532464952,0.33974823305511
+"ACTG175_log","Arm targeted-score","targeted",50,50,50,0,6,8.78931922902726e-11,221.748969466606,0.000359743904295724
+"Birthweight","Arm targeted-score","targeted",50,50,50,0,3,9.28885334603347e-11,93.3377552975803,2.75530456965821
+"ACTG175","Pooled plug-in","plugin",50,50,50,100,15,5.3123612733235e-13,261.02167776733,NA
+"ACTG175_log","Pooled plug-in","plugin",50,43,50,100,14,3.26955501262089e-10,198.515539161245,NA
+"Birthweight","Pooled plug-in","plugin",50,50,50,4,11,9.85727883821286e-11,95.6077514654749,NA
+"ACTG175","Pooled targeted-score","targeted",50,50,50,70,14,9.88767039376959e-11,287.871217444681,-4.081633034473
+"ACTG175_log","Pooled targeted-score","targeted",50,50,50,2,10,9.92070537048431e-11,228.55802710434,-0.00752726227359507
+"Birthweight","Pooled targeted-score","targeted",50,50,50,0,4,9.58116733686993e-11,94.8264083555026,4.19289253110535

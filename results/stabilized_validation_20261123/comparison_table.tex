@@ -1,0 +1,20 @@
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\caption{Final-implementation performance and numerical validation on 1000 arm-shape datasets at $n=250$, $p=0.20$.}
+\label{tab:stabilized_validation}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Estimator & Bias & ESD & RMSE & Cover. & Width & \parbox[b]{4em}{\centering Fold conv. (\%)\strut} & \parbox[b]{4em}{\centering Data conv. (\%)\strut} \\
+\midrule
+Arm plug-in & 0.001 & 0.171 & 0.171 & 0.996 & 1.228 & 99.96 & 99.20 \\
+Pooled plug-in & -0.245 & 0.147 & 0.286 & 0.976 & 1.222 & 99.76 & 96.50 \\
+Arm targeted-score & 0.040 & 0.178 & 0.183 & 0.998 & 1.184 & 99.60 & 95.30 \\
+Pooled targeted-score & -0.163 & 0.151 & 0.222 & 0.996 & 1.189 & 99.94 & 99.00 \\
+Arm one-step & 0.071 & 0.195 & 0.207 & 0.995 & 1.126 & -- & -- \\
+OLS-HC3 & 0.003 & 0.191 & 0.190 & 0.941 & 0.759 & -- & -- \\
+AIPW & 0.003 & 0.267 & 0.267 & 0.959 & 1.303 & -- & -- \\
+\bottomrule\end{tabular*}
+\par\medskip\footnotesize
+Only the final implementation is reported. All 1000 attempted datasets and five repeated five-fold partitions are retained, including finite outputs that do not meet the convergence criterion. Data convergence requires all 25 training fits to satisfy the $10^{-6}$ score criterion. Full-score plug-ins use centered continuation when needed; targeted-score, one-step, OLS-HC3 and AIPW use their documented procedures on the same datasets. Tables S6--S12 use the same final implementation. A dash denotes no iterative score-root requirement.
+\end{table}

@@ -1,0 +1,27 @@
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\caption{Targeting diagnostics in the seven original simulation scenarios after solver auditing.}
+\label{tab:revision_targeting}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xlrrrrrr@{}}
+\toprule
+Scenario & Score & \parbox[b]{3em}{\centering Med. $\hat\epsilon$\strut} & \parbox[b]{4em}{\centering Med. updates\strut} & \parbox[b]{4em}{\centering P95 updates\strut} & \parbox[b]{4em}{\centering Mean $\Delta_{\rm PL}$\strut} & \parbox[b]{4em}{\centering P95 $|\Delta_{\rm PL}|$\strut} & \parbox[b]{4em}{\centering Mean $\Delta_{\rm OS}$\strut} \\
+\midrule
+Common heavy-tailed error & Arm & -0.001 & 4 & 7 & -0.001 & 0.023 & 0.000 \\
+Common heavy-tailed error & Pooled & -0.002 & 7 & 14 & 0.001 & 0.028 & -- \\
+Common skewed-mixture error & Arm & 0.001 & 6 & 11 & 0.003 & 0.047 & -0.002 \\
+Common skewed-mixture error & Pooled & 0.000 & 15 & 15 & 0.003 & 0.041 & -- \\
+Scale / strong overlap & Arm & -0.000 & 3 & 5 & 0.001 & 0.030 & 0.000 \\
+Scale / strong overlap & Pooled & -0.002 & 5 & 9 & 0.001 & 0.066 & -- \\
+Scale / weak positivity & Arm & -0.001 & 4 & 7 & -0.002 & 0.036 & 0.000 \\
+Scale / weak positivity & Pooled & -0.001 & 5 & 9 & 0.002 & 0.080 & -- \\
+Shape / strong overlap & Arm & 0.008 & 4 & 7 & 0.020 & 0.052 & -0.003 \\
+Shape / strong overlap & Pooled & -0.111 & 10 & 15 & 0.040 & 0.084 & -- \\
+Shape / weak positivity & Arm & 0.006 & 6 & 10 & 0.018 & 0.057 & -0.005 \\
+Shape / weak positivity & Pooled & -0.098 & 11 & 15 & 0.043 & 0.095 & -- \\
+Within-arm shape violation & Arm & 0.032 & 5 & 9 & 0.006 & 0.045 & -0.009 \\
+Within-arm shape violation & Pooled & -0.000 & 9 & 15 & 0.003 & 0.051 & -- \\
+\bottomrule\end{tabularx}
+\par\medskip\footnotesize
+$\Delta_{\rm PL}$ is targeted-score minus plug-in ATE on the same dataset; $\Delta_{\rm OS}$ compares the arm targeted-score and ordinary one-step ATE. The numerical update coefficient uses the fitted-value RMS normalization in equation (12). Update summaries include initial scoring and rescue iterations. Failed finite outputs remain included. The first unrestricted scalar step matches the vector one-step training contrast to the reported numerical precision; later profiled iterations need not give identical ATEs.
+\end{table}

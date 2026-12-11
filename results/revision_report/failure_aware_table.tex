@@ -1,0 +1,41 @@
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\caption{Failure-aware interval audit for the seven original scenarios.}
+\label{tab:revision_failure_aware}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xrrrr@{}}
+\toprule
+Scenario & Estimator & \parbox[b]{4em}{\centering Conv. (\%)\strut} & Cover. & \parbox[b]{5em}{\centering Cover. and Conv.\strut} & \parbox[b]{5em}{\centering Cover. given Conv.\strut} \\
+\midrule
+Common heavy-tailed error & Arm plug-in & 100.0 & 0.981 & 0.981 & 0.981 \\
+Common heavy-tailed error & Arm targeted-score & 100.0 & 0.976 & 0.976 & 0.976 \\
+Common heavy-tailed error & Pooled plug-in & 100.0 & 0.993 & 0.993 & 0.993 \\
+Common heavy-tailed error & Pooled targeted-score & 100.0 & 0.990 & 0.990 & 0.990 \\
+Common skewed-mixture error & Arm plug-in & 100.0 & 0.974 & 0.974 & 0.974 \\
+Common skewed-mixture error & Arm targeted-score & 100.0 & 0.966 & 0.966 & 0.966 \\
+Common skewed-mixture error & Pooled plug-in & 100.0 & 0.998 & 0.998 & 0.998 \\
+Common skewed-mixture error & Pooled targeted-score & 100.0 & 0.997 & 0.997 & 0.997 \\
+Scale / strong overlap & Arm plug-in & 99.8 & 0.980 & 0.978 & 0.980 \\
+Scale / strong overlap & Arm targeted-score & 100.0 & 0.975 & 0.975 & 0.975 \\
+Scale / strong overlap & Pooled plug-in & 99.9 & 0.958 & 0.957 & 0.958 \\
+Scale / strong overlap & Pooled targeted-score & 100.0 & 0.972 & 0.972 & 0.972 \\
+Scale / weak positivity & Arm plug-in & 99.9 & 0.979 & 0.978 & 0.979 \\
+Scale / weak positivity & Arm targeted-score & 100.0 & 0.975 & 0.975 & 0.975 \\
+Scale / weak positivity & Pooled plug-in & 99.8 & 0.941 & 0.939 & 0.941 \\
+Scale / weak positivity & Pooled targeted-score & 100.0 & 0.950 & 0.950 & 0.950 \\
+Shape / strong overlap & Arm plug-in & 100.0 & 0.967 & 0.967 & 0.967 \\
+Shape / strong overlap & Arm targeted-score & 100.0 & 0.958 & 0.958 & 0.958 \\
+Shape / strong overlap & Pooled plug-in & 100.0 & 0.165 & 0.165 & 0.165 \\
+Shape / strong overlap & Pooled targeted-score & 100.0 & 0.333 & 0.333 & 0.333 \\
+Shape / weak positivity & Arm plug-in & 100.0 & 0.958 & 0.958 & 0.958 \\
+Shape / weak positivity & Arm targeted-score & 100.0 & 0.953 & 0.953 & 0.953 \\
+Shape / weak positivity & Pooled plug-in & 100.0 & 0.262 & 0.262 & 0.262 \\
+Shape / weak positivity & Pooled targeted-score & 100.0 & 0.478 & 0.478 & 0.478 \\
+Within-arm shape violation & Arm plug-in & 100.0 & 0.941 & 0.941 & 0.941 \\
+Within-arm shape violation & Arm targeted-score & 100.0 & 0.927 & 0.927 & 0.927 \\
+Within-arm shape violation & Pooled plug-in & 100.0 & 0.991 & 0.991 & 0.991 \\
+Within-arm shape violation & Pooled targeted-score & 100.0 & 0.993 & 0.993 & 0.993 \\
+\bottomrule\end{tabularx}
+\par\medskip\footnotesize
+Cover. is empirical inclusion by every returned finite interval. Cover. and Conv. also requires every training fit in that dataset to meet the root criterion, so an unresolved fit is an unsuccessful computational analysis rather than silently excluded. The final column conditions on that estimator's numerical convergence and may select easier datasets. A common-complete-dataset sensitivity applies the same selection to all methods and is supplied in the audit CSV; neither conditional analysis replaces the unfiltered main comparison.
+\end{table}

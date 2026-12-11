@@ -1,0 +1,27 @@
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\caption{Application solver audit on ten shared five-fold partitions per outcome.}
+\label{tab:revision_application_audit}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xrrrrrrr@{}}
+\toprule
+Application & Estimator & Conv. & \parbox[b]{4em}{\centering At $10^{-8}$\strut} & \parbox[b]{4em}{\centering Rescue (\%)\strut} & \parbox[b]{4em}{\centering Med. updates\strut} & \parbox[b]{4em}{\centering Max. residual\strut} & \parbox[b]{3em}{\centering Max. $\kappa$\strut} & \parbox[b]{3em}{\centering Med. $\hat\epsilon$\strut} \\
+\midrule
+ACTG175 & Arm plug-in & 50/50 & 50/50 & 100 & 15 & $6.6\times10^{-13}$ & 264.3 & -- \\
+ACTG175 & Arm targeted-score & 50/50 & 50/50 & 0 & 5 & $9.7\times10^{-11}$ & 278.1 & 0.340 \\
+ACTG175 & Pooled plug-in & 50/50 & 50/50 & 100 & 15 & $5.3\times10^{-13}$ & 261.0 & -- \\
+ACTG175 & Pooled targeted-score & 50/50 & 50/50 & 70 & 14 & $9.9\times10^{-11}$ & 287.9 & -4.082 \\
+\midrule
+Birthweight & Arm plug-in & 50/50 & 50/50 & 0 & 9 & $9.7\times10^{-11}$ & 91.7 & -- \\
+Birthweight & Arm targeted-score & 50/50 & 50/50 & 0 & 3 & $9.3\times10^{-11}$ & 93.3 & 2.755 \\
+Birthweight & Pooled plug-in & 50/50 & 50/50 & 4 & 11 & $9.9\times10^{-11}$ & 95.6 & -- \\
+Birthweight & Pooled targeted-score & 50/50 & 50/50 & 0 & 4 & $9.6\times10^{-11}$ & 94.8 & 4.193 \\
+\midrule
+ACTG175 log & Arm plug-in & 46/50 & 50/50 & 100 & 14 & $2.1\times10^{-10}$ & 218.7 & -- \\
+ACTG175 log & Arm targeted-score & 50/50 & 50/50 & 0 & 6 & $8.8\times10^{-11}$ & 221.7 & 0.000 \\
+ACTG175 log & Pooled plug-in & 43/50 & 50/50 & 100 & 14 & $3.3\times10^{-10}$ & 198.5 & -- \\
+ACTG175 log & Pooled targeted-score & 50/50 & 50/50 & 2 & 10 & $9.9\times10^{-11}$ & 228.6 & -0.008 \\
+\bottomrule\end{tabularx}
+\par\medskip\footnotesize
+Each procedure and outcome scale uses $10\times5=50$ training fits from 10 repetitions of five-fold cross-fitting; $50/50$ means all 50 meet the stated score tolerance. Rescue is the percentage of fits using the numerical-Jacobian root solver. Conv. retains the prespecified strict $10^{-10}$ criterion; the $10^{-8}$ column is diagnostic only. Updates combine safeguarded scoring and rescue iterations. Max. $\kappa$ is the condition number of the regularized information matrix. Counts are based on actual residuals, not solver exit codes. All four iterative birthweight procedures converge on all 50 training fits per procedure. Neither root convergence nor a small condition number verifies the error or causal assumptions.
+\end{table}

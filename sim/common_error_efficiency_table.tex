@@ -1,30 +1,41 @@
-\begin{table}[H]
-\centering
-\caption{Common-error efficiency benchmark at $n=500$ over 1000 Monte Carlo replications under weak positivity.}
+\begin{table}[!htbp]
+\centering\small
+\caption{Common-error benchmark with audited structured solvers at $n=500$ over 1000 replications.}
 \label{tab:common_error_efficiency}
-\scriptsize
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lccccc@{\hspace{6pt}}ccccc}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
 \toprule
-& \multicolumn{5}{c}{Common heavy-tailed error} & \multicolumn{5}{c}{Common skewed-mixture error} \\
-\cmidrule(lr){2-6} \cmidrule(lr){7-11}
-Estimator & Bias & ESD & RMSE & Cover. & Width & Bias & ESD & RMSE & Cover. & Width \\
+Estimator & Bias & ESD & RMSE & Cover. & Width & Conv. (\%) \\
 \midrule
-Pooled common-error TMLE & 0.002 & 0.084 & 0.084 & 0.936 & 0.329 & 0.001 & 0.064 & 0.064 & 0.961 & 0.261 \\
-Pooled common-error plug-in (Kim) & \textbf{0.001} & \textbf{0.083} & \textbf{0.083} & 0.932 & \textbf{0.324} & \textbf{0.000} & \textbf{0.064} & \textbf{0.064} & \textbf{0.953} & \textbf{0.253} \\
-Arm-specific-error TMLE & 0.004 & 0.108 & 0.108 & 0.977 & 0.467 & 0.004 & 0.108 & 0.108 & 0.965 & 0.455 \\
-Arm-specific-error plug-in & 0.003 & 0.108 & 0.108 & 0.979 & 0.466 & 0.005 & 0.109 & 0.109 & 0.962 & 0.452 \\
-Gaussian OLS & 0.007 & 0.110 & 0.111 & 0.935 & 0.406 & 0.002 & 0.112 & 0.112 & 0.941 & 0.414 \\
-AIPW & 0.009 & 0.144 & 0.144 & 0.960 & 0.561 & 0.003 & 0.146 & 0.146 & 0.954 & 0.584 \\
-Entropy balancing & 0.007 & 0.118 & 0.118 & 0.937 & 0.426 & 0.002 & 0.117 & 0.117 & 0.936 & 0.435 \\
-DoubleML-IRM & 0.004 & 0.171 & 0.171 & \textbf{0.951} & 0.570 & -0.005 & 0.165 & 0.165 & 0.946 & 0.595 \\
-HAL-DR & 0.020 & 0.125 & 0.127 & 0.932 & 0.444 & 0.015 & 0.128 & 0.129 & 0.932 & 0.457 \\
-MA-DR & -0.026 & 0.164 & 0.166 & 0.910 & 0.554 & -0.033 & 0.170 & 0.173 & 0.890 & 0.587 \\
-BART & 0.046 & 0.126 & 0.134 & 0.929 & 0.485 & 0.049 & 0.120 & 0.130 & 0.943 & 0.496 \\
-Forest-based TMLE & 0.098 & 0.118 & 0.153 & 0.867 & 0.462 & 0.091 & 0.119 & 0.150 & 0.897 & 0.471 \\
-\bottomrule
-\end{tabular}%
-}
-\par\medskip
-\footnotesize ESD, empirical standard deviation; Cover., empirical coverage of nominal 95\% intervals; Width, average interval width. Using the unrounded results, boldface within each error regime marks the smallest absolute bias, ESD, RMSE, and interval width, and coverage closest to 0.95. These are column-wise descriptors rather than an overall ranking, and width must be interpreted together with coverage. The common-error estimators pool density-score information across treatment arms; the arm-specific estimators estimate the two error scores separately.
+\multicolumn{7}{l}{\textit{Common heavy-tailed error}} \\
+Arm plug-in & 0.004 & 0.104 & 0.104 & 0.981 & 0.477 & 100.0 \\
+Arm targeted-score & 0.004 & 0.108 & 0.108 & 0.976 & 0.475 & 100.0 \\
+Arm one-step & 0.003 & 0.110 & 0.110 & 0.975 & 0.475 & -- \\
+Pooled plug-in & \textbf{0.001} & \textbf{0.084} & \textbf{0.083} & 0.993 & 0.447 & 100.0 \\
+Pooled targeted-score & 0.002 & \textbf{0.084} & 0.084 & 0.990 & 0.448 & 100.0 \\
+OLS-HC3 & 0.007 & 0.110 & 0.111 & 0.945 & 0.430 & -- \\
+AIPW & 0.009 & 0.144 & 0.144 & 0.960 & 0.561 & -- \\
+Entropy balancing & 0.007 & 0.118 & 0.118 & 0.937 & \textbf{0.426} & -- \\
+DoubleML-IRM & 0.004 & 0.171 & 0.171 & \textbf{0.951} & 0.570 & -- \\
+HAL-DR & 0.020 & 0.125 & 0.127 & 0.932 & 0.444 & -- \\
+MA-DR & -0.026 & 0.164 & 0.166 & 0.946 & 0.570 & -- \\
+BART & 0.041 & 0.124 & 0.130 & 0.941 & 0.479 & -- \\
+Forest-based TMLE & 0.103 & 0.117 & 0.156 & 0.858 & 0.461 & -- \\
+\midrule
+\multicolumn{7}{l}{\textit{Common skewed-mixture error}} \\
+Arm plug-in & \textbf{0.000} & 0.103 & 0.103 & 0.974 & 0.455 & 100.0 \\
+Arm targeted-score & 0.004 & 0.108 & 0.108 & 0.966 & 0.460 & 100.0 \\
+Arm one-step & 0.006 & 0.112 & 0.112 & \textbf{0.951} & 0.453 & -- \\
+Pooled plug-in & \textbf{0.000} & \textbf{0.064} & \textbf{0.064} & 0.998 & \textbf{0.391} & 100.0 \\
+Pooled targeted-score & 0.003 & 0.067 & 0.067 & 0.997 & 0.395 & 100.0 \\
+OLS-HC3 & 0.002 & 0.112 & 0.112 & 0.952 & 0.439 & -- \\
+AIPW & 0.003 & 0.146 & 0.146 & 0.954 & 0.584 & -- \\
+Entropy balancing & 0.002 & 0.117 & 0.117 & 0.936 & 0.435 & -- \\
+DoubleML-IRM & -0.005 & 0.165 & 0.165 & 0.946 & 0.595 & -- \\
+HAL-DR & 0.015 & 0.128 & 0.129 & 0.932 & 0.457 & -- \\
+MA-DR & -0.033 & 0.170 & 0.173 & 0.941 & 0.604 & -- \\
+BART & 0.040 & 0.117 & 0.123 & 0.960 & 0.502 & -- \\
+Forest-based TMLE & 0.097 & 0.119 & 0.153 & 0.886 & 0.469 & -- \\
+\bottomrule\end{tabular*}
+\par\medskip\footnotesize
+Each scenario uses $n=500$ and 1000 datasets; structured procedures share five repeated five-fold partitions. Conv.: percentage of datasets whose 25 iterative training fits all meet $10^{-6}$; a dash denotes nonapplicability of this root criterion, not convergence failure. The final solver adds centered continuation only to unresolved full-score plug-in fits. Finite failed outputs remain in every performance metric; see Table~S11 for failure-aware sensitivities. Bias MCSE is ESD/$\sqrt{1000}$; coverage MCSE is at most $0.016$. OLS-HC3 includes population-ATE uncertainty. Enlarged external computational budgets are documented in Supplementary Section 2. Boldface identifies the best displayed metric, not overall inferential superiority.
 \end{table}

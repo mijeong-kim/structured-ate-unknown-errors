@@ -1,0 +1,22 @@
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\caption{Arm shape extension: RMSE (top) and coverage (bottom), with 1000 replications in each cell.}
+\label{tab:revision_grid_shape}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rrrrrrrrr@{}}
+\toprule
+$n$ & $p$ & Arm PL & Arm TS & Arm OS & Pool PL & Pool TS & OLS & AIPW \\
+\midrule
+250 & 0.20 & \shortstack{0.171\\0.996} & \shortstack{0.183\\0.998} & \shortstack{0.207\\0.995} & \shortstack{0.286\\0.976} & \shortstack{0.222\\0.996} & \shortstack{0.190\\0.941} & \shortstack{0.267\\0.959} \\
+250 & 0.40 & \shortstack{0.146\\0.988} & \shortstack{0.155\\0.984} & \shortstack{0.164\\0.980} & \shortstack{0.295\\0.799} & \shortstack{0.238\\0.921} & \shortstack{0.160\\0.948} & \shortstack{0.199\\0.967} \\
+250 & 0.75 & \shortstack{0.167\\0.998} & \shortstack{0.181\\0.995} & \shortstack{0.188\\0.994} & \shortstack{0.299\\0.859} & \shortstack{0.257\\0.914} & \shortstack{0.180\\0.955} & \shortstack{0.254\\0.984} \\
+500 & 0.20 & \shortstack{0.121\\0.986} & \shortstack{0.130\\0.987} & \shortstack{0.143\\0.974} & \shortstack{0.283\\0.634} & \shortstack{0.236\\0.800} & \shortstack{0.130\\0.951} & \shortstack{0.174\\0.971} \\
+500 & 0.40 & \shortstack{0.104\\0.973} & \shortstack{0.111\\0.965} & \shortstack{0.114\\0.956} & \shortstack{0.285\\0.274} & \shortstack{0.245\\0.490} & \shortstack{0.111\\0.955} & \shortstack{0.142\\0.957} \\
+500 & 0.75 & \shortstack{0.112\\0.988} & \shortstack{0.116\\0.987} & \shortstack{0.119\\0.983} & \shortstack{0.293\\0.291} & \shortstack{0.258\\0.442} & \shortstack{0.120\\0.960} & \shortstack{0.156\\0.981} \\
+1000 & 0.20 & \shortstack{0.087\\0.972} & \shortstack{0.091\\0.965} & \shortstack{0.094\\0.963} & \shortstack{0.280\\0.088} & \shortstack{0.249\\0.190} & \shortstack{0.096\\0.937} & \shortstack{0.123\\0.965} \\
+1000 & 0.40 & \shortstack{0.072\\0.965} & \shortstack{0.075\\0.957} & \shortstack{0.076\\0.950} & \shortstack{0.284\\0.009} & \shortstack{0.256\\0.033} & \shortstack{0.080\\0.944} & \shortstack{0.096\\0.966} \\
+1000 & 0.75 & \shortstack{0.083\\0.972} & \shortstack{0.087\\0.967} & \shortstack{0.089\\0.963} & \shortstack{0.290\\0.024} & \shortstack{0.265\\0.052} & \shortstack{0.089\\0.947} & \shortstack{0.115\\0.969} \\
+\bottomrule\end{tabular*}
+\par\medskip\footnotesize
+PL: plug-in; TS: targeted score; OS: ordinary one-step. Treatment uses the weak-positivity slopes with an intercept calibrated to the displayed population treatment share and bounds $[0.08,0.92]$. The same folds and five repetitions are used for the structured procedures and AIPW. Returned finite fits are not silently filtered for convergence; read these values together with Table~S9. Coverage MCSE is at most $0.016$.
+\end{table}
