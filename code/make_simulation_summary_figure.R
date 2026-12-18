@@ -38,7 +38,7 @@ draw_all <- function() {
     plot(NA, xlim = xlim, ylim = c(.5, length(y) + .5),
          yaxt = "n", ylab = "", xlab = panel[[2]], bty = "l")
     title(main = panel[[3]], line = 5, cex.main = 1.12)
-    axis(2, y, selected, las = 1, cex.axis = .95, tick = FALSE)
+    axis(2, y, sub(" targeted-score$", " TSE", selected), las = 1, cex.axis = .95, tick = FALSE)
     abline(h = y, col = "grey93")
     if (panel[[2]] == "coverage") abline(v = .95, lty = 2, col = "grey40")
     for (j in seq_along(panel[[1]])) {

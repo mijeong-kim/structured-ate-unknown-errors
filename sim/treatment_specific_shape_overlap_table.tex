@@ -1,6 +1,6 @@
 \begin{table}[!htbp]
 \centering\small
-\caption{Treatment-specific error-shape benchmark with audited structured solvers at $n=500$ over 1000 replications.}
+\caption{Treatment-specific error-shape benchmark at $n=500$ over 1000 replications.}
 \label{tab:treatment_specific_shape}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
 \toprule
@@ -8,28 +8,28 @@ Estimator & Bias & ESD & RMSE & Cover. & Width & Conv. (\%) \\
 \midrule
 \multicolumn{7}{l}{\textit{Shape / strong overlap}} \\
 Arm plug-in & \textbf{-0.000} & 0.097 & \textbf{0.097} & 0.967 & 0.416 & 100.0 \\
-Arm targeted-score & 0.020 & 0.098 & 0.100 & 0.958 & 0.420 & 100.0 \\
+Arm TSE & 0.020 & 0.098 & 0.100 & 0.958 & 0.420 & 100.0 \\
 Arm one-step & 0.023 & 0.099 & 0.102 & 0.952 & 0.415 & -- \\
-Pooled plug-in & -0.274 & \textbf{0.075} & 0.284 & 0.165 & 0.395 & 100.0 \\
-Pooled targeted-score & -0.234 & 0.077 & 0.246 & 0.333 & 0.403 & 100.0 \\
+Pooled plug-in & -0.274 & 0.075 & 0.284 & 0.165 & 0.395 & 100.0 \\
+Pooled TSE & -0.234 & 0.077 & 0.246 & 0.333 & 0.403 & 100.0 \\
 OLS-HC3 & \textbf{-0.000} & 0.099 & 0.099 & 0.955 & 0.394 & -- \\
 AIPW & \textbf{0.000} & 0.100 & 0.100 & 0.957 & 0.411 & -- \\
 Entropy balancing & \textbf{0.000} & 0.099 & 0.099 & 0.944 & 0.388 & -- \\
 DoubleML-IRM & \textbf{0.000} & 0.102 & 0.102 & \textbf{0.950} & 0.401 & -- \\
-HAL-DR & 0.008 & 0.101 & 0.101 & 0.938 & \textbf{0.382} & -- \\
+HAL-DR & 0.008 & 0.101 & 0.101 & 0.938 & 0.382 & -- \\
 MA-DR & 0.002 & 0.102 & 0.102 & 0.945 & 0.397 & -- \\
 BART & 0.014 & 0.102 & 0.103 & 0.958 & 0.437 & -- \\
 Forest-based TMLE & 0.051 & 0.105 & 0.117 & 0.914 & 0.411 & -- \\
 \midrule
 \multicolumn{7}{l}{\textit{Shape / weak positivity}} \\
 Arm plug-in & \textbf{0.000} & 0.105 & \textbf{0.105} & 0.958 & 0.462 & 100.0 \\
-Arm targeted-score & 0.018 & 0.111 & 0.112 & 0.953 & 0.466 & 100.0 \\
+Arm TSE & 0.018 & 0.111 & 0.112 & 0.953 & 0.466 & 100.0 \\
 Arm one-step & 0.023 & 0.114 & 0.116 & 0.946 & 0.461 & -- \\
-Pooled plug-in & -0.271 & \textbf{0.086} & 0.285 & 0.262 & 0.438 & 100.0 \\
-Pooled targeted-score & -0.228 & 0.089 & 0.245 & 0.478 & 0.453 & 100.0 \\
+Pooled plug-in & -0.271 & 0.086 & 0.285 & 0.262 & 0.438 & 100.0 \\
+Pooled TSE & -0.228 & 0.089 & 0.245 & 0.478 & 0.453 & 100.0 \\
 OLS-HC3 & 0.002 & 0.111 & 0.111 & 0.936 & 0.435 & -- \\
 AIPW & \textbf{0.000} & 0.142 & 0.142 & 0.954 & 0.576 & -- \\
-Entropy balancing & 0.002 & 0.117 & 0.117 & 0.928 & \textbf{0.432} & -- \\
+Entropy balancing & 0.002 & 0.117 & 0.117 & 0.928 & 0.432 & -- \\
 DoubleML-IRM & -0.007 & 0.152 & 0.152 & \textbf{0.951} & 0.571 & -- \\
 HAL-DR & 0.015 & 0.127 & 0.128 & 0.914 & 0.453 & -- \\
 MA-DR & -0.031 & 0.165 & 0.168 & 0.947 & 0.591 & -- \\
@@ -37,5 +37,5 @@ BART & 0.040 & 0.121 & 0.127 & 0.935 & 0.488 & -- \\
 Forest-based TMLE & 0.098 & 0.121 & 0.156 & 0.880 & 0.467 & -- \\
 \bottomrule\end{tabular*}
 \par\medskip\footnotesize
-Each scenario uses $n=500$ and 1000 datasets; structured procedures share five repeated five-fold partitions. Conv.: percentage of datasets whose 25 iterative training fits all meet $10^{-6}$; a dash denotes nonapplicability of this root criterion, not convergence failure. The final solver adds centered continuation only to unresolved full-score plug-in fits. Finite failed outputs remain in every performance metric; see Table~S11 for failure-aware sensitivities. Bias MCSE is ESD/$\sqrt{1000}$; coverage MCSE is at most $0.016$. OLS-HC3 includes population-ATE uncertainty. Enlarged external computational budgets are documented in Supplementary Section 2. Boldface identifies the best displayed metric, not overall inferential superiority.
+Conv.: percentage of datasets in which every training fit met the $10^{-6}$ score tolerance. A dash means not applicable. Within each scenario, boldface marks the lowest absolute bias, the lowest RMSE and coverage closest to $95\%$.
 \end{table}

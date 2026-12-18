@@ -6,6 +6,7 @@ order <- c("Arm plug-in", "Arm targeted-score", "Arm one-step", "Pooled plug-in"
   "NN-AIPW", "BART", "Forest-based TMLE")
 r <- z$estimates[match(order, z$estimates$estimator), ]
 stopifnot(!anyNA(r$estimator))
+print_label <- function(x) sub(" targeted-score$", " TSE", x)
 fmt <- function(x) if (is.na(x)) "--" else sprintf("%.3f", x)
 start_table <- function(caption, label, headers, alignment, fixed_font=FALSE) c(
   "\\begin{table}[!htbp]", "\\centering\\small",
@@ -16,31 +17,19 @@ start_table <- function(caption, label, headers, alignment, fixed_font=FALSE) c(
 end_table <- function(note, fixed_font=FALSE) c(
   if(fixed_font) "\\bottomrule\\end{tabular*}" else "\\bottomrule\\end{tabular}}",
   "\\par\\medskip\\footnotesize", note, "\\end{table}")
-lines <- start_table("Maternal smoking and infant birthweight in grams ($n=4642$; 864 smokers, 3778 nonsmokers).",
-  "tab:birthweight_main", "Estimator & ATE & S.E. & 95\\% interval & Width & Split s.d. & Conv.", "lrrrrrr",
+lines <- start_table("Maternal smoking and birthweight (g) ($n=4642$; 864 smokers, 3778 nonsmokers).",
+  "tab:birthweight_main", "Estimator & ATE & S.E. & 95\\% interval & Width & Split s.d. & Conv. (\\%)", "lrrrrrr",
   fixed_font=TRUE)
 for (i in seq_len(nrow(r))) {
   s <- r[i, ]
   dd <- z$diagnostics[z$diagnostics$estimator == s$estimator, ]
   conv <- if (!nrow(dd) || all(dd$method == "one_step")) "--" else
-    sprintf("%d/%d", sum(dd$converged), nrow(dd))
-  name <- paste0(s$estimator, if (nrow(dd) && any(!dd$converged, na.rm = TRUE)) "$^{*}$" else "")
+    sprintf("%.1f", 100 * mean(dd$converged))
+  name <- paste0(print_label(s$estimator), if (nrow(dd) && any(!dd$converged, na.rm = TRUE)) "$^{*}$" else "")
   lines <- c(lines, sprintf("%s & %.3f & %.3f & $(%.3f,%.3f)$ & %.3f & %s & %s \\\\",
     name, s$estimate, s$se, s$ci_lower, s$ci_upper, s$ci_upper - s$ci_lower, fmt(s$split_sd), conv))
 }
-note <- paste("The five structured procedures, matched-basis AIPW, separate-arm AIPW (labeled AIPW),",
-  "and GAM-AIPW use the same 10 repetitions of five-fold cross-fitting. Conv. counts training fits meeting",
-  "$10^{-10}$, out of $10\\times5=50$ per iterative procedure; $50/50$ means all 50 fits converge.",
-  "For one-step and external learners, a dash indicates that this score-equation criterion",
-  "is not applicable, not a convergence failure. OLS-HC3 and matched-basis AIPW",
-  "share the structured mean basis. Other learners retain their specified fitting schemes.",
-  "DoubleML uses ten partitions; BART uses five fits with 1000 retained draws after 500 burn-in draws;",
-  "forest uses five 2000-tree fits; MA-DR uses 200 model-averaging and 200 bootstrap draws.",
-  "BART uncertainty is posterior-based. Forest reported low propensity estimates (about 0.028).",
-  "Split s.d. is partition or repeated-fit variation, not the final sampling standard error;",
-  "a dash for full-sample OLS means not applicable. Structured and cross-fitted AIPW intervals",
-  "include between-partition variation. No unadjusted randomized marginal-shift estimator is",
-  "reported for this observational contrast. Narrower intervals alone do not establish valid coverage.")
+note <- "Conv.: percentage of training fits meeting the $10^{-10}$ score tolerance. A dash means not applicable. Split s.d.: standard deviation across splits or runs, not the sampling standard error. Contrast: smokers minus nonsmokers. BART intervals are posterior-based."
 writeLines(c(lines, end_table(note, fixed_font=TRUE)), "results/birthweight_main_table.tex")
 
 actg <- readRDS("results/revision_applications_final/ACTG175_analysis.rds")
@@ -64,7 +53,7 @@ audit <- do.call(rbind, lapply(split(all_diag, interaction(all_diag$application,
     median_epsilon = if (all(is.na(g$epsilon))) NA_real_ else median(g$epsilon))))
 write.csv(audit, file.path(output, "active_application_audit.csv"), row.names = FALSE)
 write.csv(all_diag, file.path(output, "active_application_diagnostics.csv"), row.names = FALSE)
-lines <- start_table("Application solver audit on ten shared five-fold partitions per outcome.",
+lines <- start_table("Convergence diagnostics for 50 training fits per application and estimator.",
   "tab:revision_application_audit",
   "Application & Estimator & Conv. & At $10^{-8}$ & Rescue (\\%) & Med. updates & Max. residual & Max. $\\kappa$ & Med. $\\hat\\epsilon$",
   "llrrrrrrr")
@@ -73,21 +62,13 @@ for (label in c("ACTG175", "Birthweight", "ACTG175_log")) {
   for (i in seq_len(nrow(a))) {
     s <- a[i, ]
     lines <- c(lines, sprintf("%s & %s & %d/%d & %d/%d & %.0f & %.0f & %s & %.1f & %s \\\\",
-      gsub("_log", " log", s$application), s$estimator, s$converged, s$folds,
+      gsub("_log", " log", s$application), print_label(s$estimator), s$converged, s$folds,
       s$converged_1e8, s$folds, s$rescue, s$median_updates, scientific(s$max_residual),
       s$max_condition, fmt(s$median_epsilon)))
   }
   lines <- c(lines, "\\midrule")
 }
-writeLines(c(lines[-length(lines)], end_table(paste(
-  "Each procedure and outcome scale uses $10\\times5=50$ training fits from 10 repetitions of five-fold",
-  "cross-fitting; $50/50$ means all 50 meet the stated score tolerance.",
-  "Rescue is the percentage of fits using the numerical-Jacobian root solver.",
-  "Conv. retains the prespecified strict $10^{-10}$ criterion; the $10^{-8}$ column is diagnostic only.",
-  "Updates combine safeguarded scoring and rescue iterations. Max. $\\kappa$ is the condition number",
-  "of the regularized information matrix. Counts are based on actual residuals, not solver exit codes.",
-  "All four iterative birthweight procedures converge on all 50 training fits per procedure.",
-  "Neither root convergence nor a small condition number verifies the error or causal assumptions."))),
+writeLines(c(lines[-length(lines)], end_table("Conv.: fits meeting $10^{-10}$; $10^{-8}$ is diagnostic only. Rescue: percentage of fits using the numerical Jacobian. Updates include scoring and rescue iterations. Max.\\ $\\kappa$: largest condition number of the regularized information matrix.")),
   "results/revision_application_audit_table.tex")
 
 colors <- c("#315A7D", "#BE6C34")
@@ -100,9 +81,10 @@ plot(r$estimate, ypos, xlim = range(r$ci_lower, r$ci_upper),
   main = "Maternal smoking and birthweight",
   col = ifelse(grepl("^Arm ", r$estimator), colors[1], "#4B4C50"))
 segments(r$ci_lower, ypos, r$ci_upper, ypos, col = "#4B4C50", lwd = 1.5)
-axis(2, ypos, r$estimator, las = 1, tick = FALSE, cex.axis = .78)
+axis(2, ypos, print_label(r$estimator), las = 1, tick = FALSE, cex.axis = .78)
 box(bty = "l"); dev.off()
 
+if ("--archive" %in% commandArgs(TRUE)) quit(status=0)
 d <- z$data
 fitted <- rowMeans(z$predictions[["Arm plug-in"]])
 residual <- d$Y - fitted

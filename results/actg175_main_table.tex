@@ -1,16 +1,16 @@
 \begin{table}[!htbp]
 \centering\small
-\caption{ACTG175 week-20 CD4 analysis ($n=2139$). Structured estimates and AIPW use ten repeated five-fold partitions.}
+\caption{ACTG175 week-20 CD4 analysis ($n=2139$).}
 \label{tab:actg175_main}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
 \toprule
-Estimator & ATE & S.E. & 95\% CI & Width & Split s.d. & Conv. \\
+Estimator & ATE & S.E. & 95\% CI & Width & Split s.d. & Conv. (\%) \\
 \midrule
-Arm plug-in & 49.260 & 5.424 & $(38.628,59.891)$ & 21.263 & 0.124 & 50/50 \\
-Arm targeted-score & 49.894 & 5.403 & $(39.304,60.483)$ & 21.179 & 0.118 & 50/50 \\
+Arm plug-in & 49.260 & 5.424 & $(38.628,59.891)$ & 21.263 & 0.124 & 100.0 \\
+Arm TSE & 49.894 & 5.403 & $(39.304,60.483)$ & 21.179 & 0.118 & 100.0 \\
 Arm one-step & 49.954 & 5.431 & $(39.310,60.598)$ & 21.288 & 0.124 & -- \\
-Pooled plug-in & 39.487 & 5.955 & $(27.815,51.160)$ & 23.345 & 0.184 & 50/50 \\
-Pooled targeted-score & 39.648 & 5.962 & $(27.961,51.334)$ & 23.373 & 0.167 & 50/50 \\
+Pooled plug-in & 39.487 & 5.955 & $(27.815,51.160)$ & 23.345 & 0.184 & 100.0 \\
+Pooled TSE & 39.648 & 5.962 & $(27.961,51.334)$ & 23.373 & 0.167 & 100.0 \\
 AIPW & 49.593 & 5.355 & $(39.097,60.089)$ & 20.992 & 0.658 & -- \\
 Entropy balancing & 49.437 & 5.101 & $(39.439,59.434)$ & 19.994 & 0.000 & -- \\
 DoubleML-IRM & 49.079 & 5.199 & $(38.890,59.269)$ & 20.379 & 0.402 & -- \\
@@ -23,5 +23,5 @@ Forest-based TMLE & 52.160 & 5.124 & $(42.117,62.202)$ & 20.085 & 0.037 & -- \\
 Athey EIF (shift) & 40.760 & 6.673 & $(27.680,53.839)$ & 26.159 & 0.000 & -- \\
 \bottomrule\end{tabular*}
 \par\medskip\footnotesize
-Conv.: training fits meeting the score tolerance $10^{-10}$, out of $10\times5=50$ fits per procedure from 10 repetitions of five-fold cross-fitting; $50/50$ means all 50 fits converge. $^{*}$ marks an estimator with at least one nonconverged fit, whose returned values remain in the summary. For the analytic one-step and external benchmarks, a dash indicates that this score-equation criterion is not applicable, not a convergence failure. The four iterative structured procedures use the same folds and OLS starts; all structured intervals include between-partition variability. External learners retain their method-native fitting schemes. Athey EIF imposes a marginal-shift restriction and is a sensitivity analysis, not a verified unrestricted ATE estimate. Split s.d. is partition or repeated-run variability, not the final sampling standard error.
+Conv.: percentage of training fits meeting the $10^{-10}$ score tolerance. A dash means not applicable. Split s.d.: standard deviation across splits or runs, not the sampling standard error. Athey EIF assumes a constant marginal shift.
 \end{table}

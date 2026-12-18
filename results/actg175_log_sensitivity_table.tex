@@ -1,17 +1,17 @@
 \begin{table}[!htbp]
 \centering\small
 \setlength{\tabcolsep}{3pt}
-\caption{ACTG175 log-CD4 sensitivity analysis ($n=2139$), using the same estimator family and ten repeated five-fold partitions.}
+\caption{ACTG175 log-CD4 sensitivity analysis ($n=2139$).}
 \label{tab:actg175_log_sensitivity}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
 \toprule
 Estimator & ATE & S.E. & 95\% CI & Width & Split s.d. & Conv. \\
 \midrule
 Arm plug-in$^{*}$ & 0.146 & 0.017 & $(0.112,0.180)$ & 0.068 & 0.000 & 46/50 \\
-Arm targeted-score & 0.148 & 0.017 & $(0.114,0.182)$ & 0.068 & 0.000 & 50/50 \\
+Arm TSE & 0.148 & 0.017 & $(0.114,0.182)$ & 0.068 & 0.000 & 50/50 \\
 Arm one-step & 0.148 & 0.017 & $(0.114,0.182)$ & 0.068 & 0.000 & -- \\
 Pooled plug-in$^{*}$ & 0.127 & 0.017 & $(0.093,0.160)$ & 0.067 & 0.000 & 43/50 \\
-Pooled targeted-score & 0.130 & 0.017 & $(0.096,0.164)$ & 0.068 & 0.001 & 50/50 \\
+Pooled TSE & 0.130 & 0.017 & $(0.096,0.164)$ & 0.068 & 0.001 & 50/50 \\
 AIPW & 0.150 & 0.018 & $(0.114,0.185)$ & 0.070 & 0.002 & -- \\
 Entropy balancing & 0.149 & 0.017 & $(0.116,0.182)$ & 0.066 & 0.000 & -- \\
 DoubleML-IRM & 0.147 & 0.017 & $(0.114,0.180)$ & 0.066 & 0.001 & -- \\
@@ -24,5 +24,5 @@ Forest-based TMLE & 0.159 & 0.017 & $(0.127,0.192)$ & 0.065 & 0.000 & -- \\
 Athey EIF (shift) & 0.129 & 0.019 & $(0.091,0.166)$ & 0.075 & 0.000 & -- \\
 \bottomrule\end{tabular*}
 \par\medskip\footnotesize
-Conv.: training fits meeting the score tolerance $10^{-10}$, out of $10\times5=50$ fits per procedure from 10 repetitions of five-fold cross-fitting; $50/50$ means all 50 fits converge. $^{*}$ marks an estimator with at least one nonconverged fit, whose returned values remain in the summary. No root-convergence count applies to the analytic one-step or external benchmarks. The four iterative structured procedures use the same folds and OLS starts; all structured intervals include between-partition variability. External learners retain their method-native fitting schemes. Athey EIF imposes a marginal-shift restriction and is a sensitivity analysis, not a verified unrestricted ATE estimate. Split s.d. is partition or repeated-run variability, not the final sampling standard error.
+Conv.: fits meeting the $10^{-10}$ score tolerance out of 50 (10 repetitions of five-fold cross-fitting). A dash means not applicable. Split s.d.: standard deviation across splits or runs, not the sampling standard error. Athey EIF assumes a constant marginal shift. $^{*}$At least one fit missed the tolerance; all returned estimates are included.
 \end{table}

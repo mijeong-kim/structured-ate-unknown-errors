@@ -1,9 +1,22 @@
 library(data.table)
-input_root <- Sys.getenv("REVISION_INPUT_ROOT", "results")
-refresh <- as.data.frame(fread(file.path(input_root, "revision_refresh/raw_checked.csv")))
-grid <- as.data.frame(fread(file.path(input_root, "revision_production/raw_checked.csv")))
-solver <- as.data.frame(fread(file.path(input_root, "revision_refresh/solver_diagnostics.csv")))
-grid_solver <- as.data.frame(fread(file.path(input_root, "revision_production/solver_diagnostics.csv")))
+source("code/final_arm_results.R")
+input_root <- Sys.getenv("REVISION_INPUT_ROOT", "results/stabilized_all_20261123")
+load_final <- function(folder,family) {
+  if ("--archive" %in% commandArgs(TRUE)) {
+    prefix <- file.path("results/replications",family)
+    return(list(raw=as.data.frame(fread(paste0(prefix,".csv"))),
+                diagnostics=readRDS(paste0(prefix,"_folds.rds"))))
+  }
+  read_file <- function(name) as.data.frame(fread(file.path(input_root,folder,name)))
+  final_arm_results(read_file("raw_checked.csv"),read_file("solver_diagnostics.csv"),family)
+}
+historical <- load_final("revision_refresh","historical")
+expanded <- load_final("revision_production","expanded")
+refresh <- historical$raw
+grid <- expanded$raw
+solver <- historical$diagnostics
+grid_solver <- expanded$diagnostics
+rm(historical,expanded)
 output <- "results/revision_report"
 dir.create(output, showWarnings=FALSE)
 stopifnot(length(unique(refresh$scenario))==7L,
@@ -66,19 +79,18 @@ table_start <- function(caption,label,headers,alignment,width="\\textwidth",fixe
 table_end <- function(note,fixed_font=FALSE) c(
   if(fixed_font) "\\bottomrule\\end{tabular*}" else "\\bottomrule\\end{tabular}}",
   "\\par\\medskip\\footnotesize",note,"\\end{table}")
+print_label <- function(x) sub(" targeted-score$", " TSE", x)
 fmt <- function(x,digits=3) ifelse(is.finite(x),formatC(x,format="f",digits=digits),"--")
 bold <- function(value,best) ifelse(best,paste0("\\textbf{",value,"}"),value)
-common_note <- paste("Each scenario uses $n=500$ and 1000 datasets; structured procedures",
-  "share five repeated five-fold partitions. Conv.: percentage of datasets whose 25 iterative",
-  "training fits all meet $10^{-6}$; a dash denotes nonapplicability of this root criterion, not convergence failure.",
-  "The final solver adds centered continuation only to unresolved full-score plug-in fits.",
-  "Finite failed outputs remain in every performance metric; see Table~S11 for failure-aware",
-  "sensitivities. Bias MCSE is ESD/$\\sqrt{1000}$; coverage MCSE is at most $0.016$.",
-  "OLS-HC3 includes population-ATE uncertainty. Enlarged external computational budgets are",
-  "documented in Supplementary Section 2. Boldface identifies the best displayed metric,",
-  "not overall inferential superiority.")
-write_main <- function(scenarios,path,caption,label) {
+common_note <- "Conv.: percentage of datasets with all 25 training fits meeting $10^{-6}$. A dash means not applicable."
+write_main <- function(scenarios,path,caption,label,highlight_best=TRUE) {
   fixed_font <- label %in% c("tab:common_error_efficiency","tab:treatment_specific_shape")
+  note <- if (fixed_font) {
+    "Conv.: percentage of datasets in which every training fit met the $10^{-6}$ score tolerance. A dash means not applicable."
+  } else common_note
+  if (highlight_best) {
+    note <- paste(note, "Within each scenario, boldface marks the lowest absolute bias, the lowest RMSE and coverage closest to $95\\%$.")
+  }
   lines <- table_start(caption,label,
     "Estimator & Bias & ESD & RMSE & Cover. & Width & Conv. (\\%)","lrrrrrr",fixed_font=fixed_font)
   for (scenario in scenarios) {
@@ -86,38 +98,44 @@ write_main <- function(scenarios,path,caption,label) {
     z <- z[match(order,z$estimator),]
     stopifnot(nrow(z)==13L,all(z$returned==1000L))
     lines <- c(lines,paste0("\\multicolumn{7}{l}{\\textit{",scenario_labels[[scenario]],"}} \\\\"))
-    score <- list(abs(z$bias),z$esd,z$rmse,abs(z$coverage-.95),z$width)
+    score <- list(bias=abs(z$bias), rmse=z$rmse, coverage=abs(z$coverage-.95))
+    metrics <- c("bias","esd","rmse","coverage","width")
     for(i in seq_len(nrow(z))) {
-      values <- vapply(seq_along(score),function(j) {
-        name <- c("bias","esd","rmse","coverage","width")[j]
-        bold(fmt(z[[name]][i]),round(score[[j]][i],3)==min(round(score[[j]],3)))
+      values <- vapply(metrics,function(name) {
+        best <- highlight_best && name %in% names(score) &&
+          round(score[[name]][i],3) == min(round(score[[name]],3))
+        bold(fmt(z[[name]][i]),best)
       },character(1))
       convergence <- if(z$estimator[i]%in%iterative) fmt(100*z$convergence[i],1) else "--"
-      lines<-c(lines,paste0(paste(c(z$estimator[i],values,convergence),collapse=" & ")," \\\\"))
+      lines<-c(lines,paste0(paste(c(print_label(z$estimator[i]),values,convergence),collapse=" & ")," \\\\"))
     }
     lines<-c(lines,"\\midrule")
   }
-  writeLines(c(lines[-length(lines)],table_end(common_note,fixed_font=fixed_font)),path)
+  writeLines(c(lines[-length(lines)],table_end(note,fixed_font=fixed_font)),path)
 }
 write_main(c("common_heavy_weak","common_skew_weak"),"sim/common_error_efficiency_table.tex",
-  "Common-error benchmark with audited structured solvers at $n=500$ over 1000 replications.",
+  "Common-error benchmark at $n=500$ over 1000 replications.",
   "tab:common_error_efficiency")
 write_main(c("shape_strong","shape_weak"),"sim/treatment_specific_shape_overlap_table.tex",
-  "Treatment-specific error-shape benchmark with audited structured solvers at $n=500$ over 1000 replications.",
+  "Treatment-specific error-shape benchmark at $n=500$ over 1000 replications.",
   "tab:treatment_specific_shape")
 write_main(c("scale_strong","scale_weak"),"sim/treatment_specific_scale_overlap_table.tex",
   "Treatment-specific scale sensitivity at $n=500$ over 1000 replications.",
-  "tab:treatment_specific_scale")
-write_main("within_shape_weak","sim/within_arm_shape_violation_table.tex",
-  "Within-arm error-shape violation at $n=500$ over 1000 replications.",
-  "tab:within_arm_shape_violation")
+  "tab:treatment_specific_scale",highlight_best=FALSE)
+# The original within_shape_weak cell is now just the severe endpoint of S2.
+if (file.exists("results/s2_gradient/summary.csv")) {
+  source("code/render_s2_gradient.R")
+  render_s2()
+} else message("S2 unchanged: run the four-level sensitivity study separately.")
 
 grid_order <- c("Arm plug-in","Arm targeted-score","Arm one-step","Pooled plug-in",
                 "Pooled targeted-score","OLS-HC3","AIPW")
 for (design in c("Common heavy tail","Arm shape")) {
-  lines<-table_start(paste(design,"extension: RMSE (top) and coverage (bottom), with 1000 replications in each cell."),
+  caption <- if (design == "Common heavy tail") "Common heavy tails: RMSE (top) and coverage (bottom), 1000 runs per cell." else
+    "Arm-specific shapes: RMSE (top) and coverage (bottom), 1000 runs per cell."
+  lines<-table_start(caption,
     if(design=="Common heavy tail") "tab:revision_grid_common" else "tab:revision_grid_shape",
-    "$n$ & $p$ & Arm PL & Arm TS & Arm OS & Pool PL & Pool TS & OLS & AIPW","rrrrrrrrr")
+    "$n$ & $p$ & Arm PL & Arm TSE & Arm OS & Pooled PL & Pooled TSE & OLS & AIPW","rrrrrrrrr")
   for(n in c(250,500,1000)) for(p in c(.2,.4,.75)) {
     z<-grid_summary[grid_summary$n==n & grid_summary$share==p & grid_summary$design==design,]
     z<-z[match(grid_order,z$estimator),]
@@ -125,39 +143,30 @@ for (design in c("Common heavy tail","Arm shape")) {
     cells<-sprintf("\\shortstack{%.3f\\\\%.3f}",z$rmse,z$coverage)
     lines<-c(lines,paste0(paste(c(n,sprintf("%.2f",p),cells),collapse=" & ")," \\\\"))
   }
-  note<-paste("PL: plug-in; TS: targeted score; OS: ordinary one-step.",
-    "Treatment uses the weak-positivity slopes with an intercept calibrated to the displayed",
-    "population treatment share and bounds $[0.08,0.92]$.",
-    "The same folds and five repetitions are used for the structured procedures and AIPW.",
-    "Returned finite fits are not silently filtered for convergence; read these values together",
-    "with Table~S9. Coverage MCSE is at most $0.016$.")
+  note <- "$p$: population treatment share under weak positivity. PL: plug-in; TSE: targeted-score estimator; OS: one-step. All finite estimates are included; see Table~S9 for convergence."
   writeLines(c(lines,table_end(note)),file.path(output,
     if(design=="Common heavy tail") "grid_common_table.tex" else "grid_shape_table.tex"))
 }
 
-lines<-table_start("Randomized constant-shift benchmark at $n=500$: 1000 replications at each treatment share.",
+lines<-table_start("Randomized constant shift ($n=500$, 1000 replications per treatment probability $p$).",
   "tab:revision_rct","$p$ & Estimator & Bias & ESD & RMSE & Cover. & Width & Conv. (\\%)","rlrrrrrr")
 for(p in c(.2,.4,.75)) {
   z<-grid_summary[grid_summary$design=="RCT shift" & grid_summary$share==p,]
   z<-z[match(c(grid_order,"Athey EIF"),z$estimator),]
   for(i in seq_len(nrow(z))) lines<-c(lines,sprintf(
-    "%.2f & %s & %.3f & %.3f & %.3f & %.3f & %.3f & %s \\\\",p,z$estimator[i],
+    "%.2f & %s & %.3f & %.3f & %.3f & %.3f & %.3f & %s \\\\",p,print_label(z$estimator[i]),
     z$bias[i],z$esd[i],z$rmse[i],z$coverage[i],z$width[i],
     if(z$estimator[i]%in%iterative)fmt(100*z$convergence[i],1) else "--"))
   lines<-c(lines,"\\midrule")
 }
-writeLines(c(lines[-length(lines)],table_end(paste("The true ATE and constant shift are $0.75$.",
-  "The prognostic mean is linear in the four covariates and the common error is standardized $t_3$.",
-  "Athey EIF uses the official parTreat implementation on marginal outcomes, with the larger arm",
-  "as the density reference and treatment orientation restored. It does not receive covariates;",
-  "precision differences therefore include covariate adjustment, not just error-score algorithms.",
-  "Finite failed solves are retained and their convergence rate is shown."))),
+randomized_note <- paste("The true ATE is $0.75$ with common standardized $t_3$ errors. Athey EIF uses unadjusted outcomes and the larger arm as the density reference.", common_note)
+writeLines(c(lines[-length(lines)],table_end(randomized_note)),
   file.path(output,"rct_table.tex"))
 
 solver_summary <- function(raw_solver,groups) {
   z<-raw_solver[raw_solver$method!="one_step",]
   extra <- if ("stabilized_iterations" %in% names(z)) z$stabilized_iterations else 0
-  z$total_updates <- z$iterations + z$fallback_iterations + extra
+  z$total_updates <- z$iterations + z$fallback_iterations + extra + z$restart_iterations
   z$any_rescue <- z$fallback
   if ("stabilized_attempted" %in% names(z)) {
     z$any_rescue <- z$any_rescue | z$stabilized_attempted
@@ -166,6 +175,7 @@ solver_summary <- function(raw_solver,groups) {
   do.call(rbind,lapply(split(z,key),function(d) {
     cbind(d[1,groups,drop=FALSE],data.frame(
       fold_convergence=mean(d$converged),fallback=mean(d$any_rescue),
+      restarted_fits=sum(d$restart_iterations>0),
       median_updates=median(d$total_updates),
       p95_updates=quantile(d$total_updates,.95),
       fraction_clipped=mean(d$clipped_steps>0),
@@ -189,8 +199,8 @@ arm_summary<-do.call(rbind,lapply(split(arm_sizes,interaction(arm_sizes$n,arm_si
     p01_treated=quantile(z$n_treated,.01),p99_treated=quantile(z$n_treated,.99))
 }))
 write.csv(arm_summary,file.path(output,"realized_arm_sizes.csv"),row.names=FALSE)
-lines<-table_start("Expanded-grid convergence audit: complete-dataset convergence (top) and rescue-use percentage (bottom).",
-  "tab:revision_grid_convergence","Design & $n$ & $p$ & Mean $n_0/n_1$ & Arm PL & Arm TS & Pool PL & Pool TS","lrrrrrrr")
+lines<-table_start("Dataset convergence (top) and fits requiring extra steps (bottom), in percent.",
+  "tab:revision_grid_convergence","Design & $n$ & $p$ & Mean $n_0/n_1$ & Arm PL & Arm TSE & Pooled PL & Pooled TSE","lrrrrrrr")
 for(design in c("Common heavy tail","Arm shape","RCT shift")) {
   ns<-if(design=="RCT shift")500 else c(250,500,1000)
   for(n in ns)for(p in c(.2,.4,.75)) {
@@ -204,15 +214,11 @@ for(design in c("Common heavy tail","Arm shape","RCT shift")) {
   }
   lines<-c(lines,"\\midrule")
 }
-writeLines(c(lines[-length(lines)],table_end(paste("A complete-dataset convergence event requires",
-  "all 25 training fits for that estimator to meet the original score tolerance $10^{-6}$.",
-  "Rescue includes numerical-Jacobian Newton solving and, for unresolved plug-in fits, centered continuation.",
-  "Fold-level convergence, residual maxima, update distributions and per-method conditional",
-  "performance are supplied in the machine-readable audit; a finite estimate alone is not convergence."))),
+writeLines(c(lines[-length(lines)],table_end("Convergence requires all 25 fits to meet $10^{-6}$. Additional steps include Newton iterations, centered continuation or extra starts for the arm-specific plug-in (Section~\\ref{sec:plugin_algorithm}). PL: plug-in; TSE: targeted-score estimator.")),
   file.path(output,"grid_convergence_table.tex"))
 
-paired <- list();lines<-table_start("Targeting diagnostics in the seven original simulation scenarios after solver auditing.",
-  "tab:revision_targeting","Scenario & Score & Med. $\\hat\\epsilon$ & Med. updates & P95 updates & Mean $\\Delta_{\\rm PL}$ & P95 $|\\Delta_{\\rm PL}|$ & Mean $\\Delta_{\\rm OS}$","llrrrrrr")
+paired <- list();lines<-table_start("TSE updates and paired ATE differences in the seven original scenarios.",
+  "tab:revision_targeting","Scenario & TSE & Med. $\\hat\\epsilon$ & \\shortstack{Updates\\\\Med./P95} & \\shortstack{Newton\\\\fits (med.)} & Mean $\\Delta_{\\rm PL}$ & P95 $|\\Delta_{\\rm PL}|$ & Mean $\\Delta_{\\rm OS}$","llrrrrrr")
 for(scenario in names(scenario_labels))for(prefix in c("Arm","Pooled")) {
   name<-paste(prefix,"targeted-score");base<-paste(prefix,"plug-in")
   z<-refresh[refresh$scenario==scenario & refresh$estimator==name,]
@@ -221,22 +227,26 @@ for(scenario in names(scenario_labels))for(prefix in c("Arm","Pooled")) {
   os<-refresh[refresh$scenario==scenario & refresh$estimator=="Arm one-step",]
   os<-os[match(z$replication,os$replication),]
   d<-audit[audit$scenario==scenario & audit$estimator==name,]
+  fits <- solver[solver$scenario==scenario & solver$estimator==name,]
+  stopifnot(nrow(fits)==25000L, !anyNA(fits$fallback))
+  # Count calls even if the candidate was rejected; omit non-calls from the median.
+  newton <- fits$fallback_iterations[fits$fallback]
+  stopifnot(all(is.finite(newton) & newton>0))
+  newton_cell <- if(length(newton)) {
+    sprintf("%s (%g)",format(length(newton),big.mark=","),median(newton))
+  } else "0 (--)"
   diff<-z$estimate-b$estimate
   os_diff<-if(prefix=="Arm")mean(z$estimate-os$estimate) else NA_real_
   paired[[length(paired)+1L]]<-data.frame(scenario=scenario,estimator=name,
     mean_difference_plugin=mean(diff),sd_difference_plugin=sd(diff),
     p95_abs_difference_plugin=quantile(abs(diff),.95),mean_difference_one_step=os_diff)
-  lines<-c(lines,sprintf("%s & %s & %.3f & %.0f & %.0f & %.3f & %.3f & %s \\\\",
-    scenario_labels[[scenario]],prefix,d$median_epsilon,d$median_updates,d$p95_updates,
+  lines<-c(lines,sprintf("%s & %s & %.4f & %.0f/%.0f & %s & %.3f & %.3f & %s \\\\",
+    scenario_labels[[scenario]],prefix,d$median_epsilon,d$median_updates,d$p95_updates,newton_cell,
     mean(diff),quantile(abs(diff),.95),fmt(os_diff)))
 }
 write.csv(do.call(rbind,paired),file.path(output,"paired_targeting_summary.csv"),row.names=FALSE)
-writeLines(c(lines,table_end(paste("$\\Delta_{\\rm PL}$ is targeted-score minus plug-in ATE on the same dataset;",
-  "$\\Delta_{\\rm OS}$ compares the arm targeted-score and ordinary one-step ATE.",
-  "The numerical update coefficient uses the fitted-value RMS normalization in equation (12).",
-  "Update summaries include initial scoring and rescue iterations. Failed finite outputs remain included.",
-  "The first unrestricted scalar step matches the vector one-step training contrast to the reported numerical precision;",
-  "later profiled iterations need not give identical ATEs."))),file.path(output,"targeting_table.tex"))
+writeLines(c(lines,table_end("$\\Delta_{\\rm PL}$: TSE minus plug-in; $\\Delta_{\\rm OS}$: arm-specific TSE minus one-step, paired by dataset. For $\\hat\\epsilon$ scaling see Section~\\ref{sec:aux_score}, before \\eqref{eq:target_direction}. Updates count Fisher scoring and Newton iterations. Newton fits: number using Newton steps out of 25,000 per row (median steps among those fits).")),
+  file.path(output,"targeting_table.tex"))
 
 # An apples-to-apples conditional sensitivity uses the same complete datasets for every method.
 complete <- do.call(rbind,lapply(split(refresh,refresh$scenario),function(z) {
@@ -250,25 +260,20 @@ complete <- do.call(rbind,lapply(split(refresh,refresh$scenario),function(z) {
   }))
 }))
 write.csv(complete,file.path(output,"common_complete_case_sensitivity.csv"),row.names=FALSE)
-lines<-table_start("Failure-aware interval audit for the seven original scenarios.",
+lines<-table_start("Interval coverage and convergence in the seven original scenarios.",
   "tab:revision_failure_aware","Scenario & Estimator & Conv. (\\%) & Cover. & Cover. and Conv. & Cover. given Conv.","llrrrr")
 for(scenario in names(scenario_labels))for(estimator in iterative) {
   z<-summary[summary$scenario==scenario & summary$estimator==estimator,]
   lines<-c(lines,sprintf("%s & %s & %.1f & %.3f & %.3f & %.3f \\\\",
-    scenario_labels[[scenario]],estimator,100*z$convergence,z$coverage,
+    scenario_labels[[scenario]],print_label(estimator),100*z$convergence,z$coverage,
     z$coverage_and_convergence,z$coverage_conditional))
 }
-writeLines(c(lines,table_end(paste("Cover. is empirical inclusion by every returned finite interval.",
-  "Cover. and Conv. also requires every training fit in that dataset to meet the root criterion,",
-  "so an unresolved fit is an unsuccessful computational analysis rather than silently excluded.",
-  "The final column conditions on that estimator's numerical convergence and may select easier",
-  "datasets. A common-complete-dataset sensitivity applies the same selection to all methods and",
-  "is supplied in the audit CSV; neither conditional analysis replaces the unfiltered main comparison."))),
+writeLines(c(lines,table_end("Conv. requires all 25 fits to converge. Cover. uses all finite intervals. The last two columns show joint coverage and convergence across all datasets, then coverage among converged datasets only.")),
   file.path(output,"failure_aware_table.tex"))
 
-lines<-table_start("Expanded-grid failure-aware sensitivity: joint convergence and interval inclusion (top), conditional RMSE (bottom).",
+lines<-table_start("Joint convergence and coverage (top) and RMSE given convergence (bottom).",
   "tab:revision_grid_failure_aware",
-  "Design & $n$ & $p$ & Arm PL & Arm TS & Pool PL & Pool TS","lrrrrrr","0.90\\textwidth")
+  "Design & $n$ & $p$ & Arm PL & Arm TSE & Pooled PL & Pooled TSE","lrrrrrr","0.90\\textwidth")
 for(design in c("Common heavy tail","Arm shape","RCT shift")) {
   ns<-if(design=="RCT shift")500 else c(250,500,1000)
   for(n in ns)for(p in c(.2,.4,.75)) {
@@ -280,15 +285,28 @@ for(design in c("Common heavy tail","Arm shape","RCT shift")) {
   }
   lines<-c(lines,"\\midrule")
 }
-writeLines(c(lines[-length(lines)],table_end(paste(
-  "The upper number counts an analysis as successful only if all 25 training fits converge",
-  "and the returned interval includes the true ATE, divided by 1000 attempted datasets.",
-  "It is a joint computational/inferential outcome, not coverage conditional on successful fitting.",
-  "The lower number is RMSE among that estimator's complete datasets; selections differ by",
-  "estimator and may favor easier datasets. It must not replace the unfiltered comparison.",
-  "Raw-output RMSE and coverage are in Tables S6--S8; convergence percentages are in Table S9."))),
+writeLines(c(lines[-length(lines)],table_end("Top: fraction of 1000 datasets with all 25 fits converged and the true ATE covered. Bottom: RMSE on datasets where all 25 fits converged; these may differ by estimator. PL: plug-in; TSE: targeted-score estimator.")),
   file.path(output,"grid_failure_aware_table.tex"))
 
+# Table S13 comes from the same final runs as Tables S7, S9 and S12.
+small <- subset(grid_summary,n==250 & share==.2 & design=="Arm shape")
+small <- small[match(c("Arm plug-in","Pooled plug-in","Arm targeted-score",
+                       "Pooled targeted-score","Arm one-step","OLS-HC3","AIPW"),small$estimator),]
+folds <- subset(grid_audit,n==250 & share==.2 & design=="Arm shape")
+small$fold <- folds$fold_convergence[match(small$estimator,folds$estimator)]
+small$convergence[!small$estimator %in% iterative] <- NA_real_
+stopifnot(small$fold[1]==1,small$convergence[1]==1,all(small$returned==1000L))
+lines <- table_start("Arm-specific shapes: performance and convergence ($n=250$, $p=0.20$, 1000 runs).",
+  "tab:stabilized_validation",
+  "Estimator & Bias & ESD & RMSE & Cover. & Width & Fold conv. (\\%) & Data conv. (\\%)","lrrrrrrr")
+for(i in seq_len(nrow(small))) {
+  z <- small[i,]
+  cells <- c(print_label(z$estimator),fmt(unlist(z[c("bias","esd","rmse","coverage","width")])),
+             fmt(100*c(z$fold,z$convergence),2))
+  lines <- c(lines,paste0(paste(cells,collapse=" & ")," \\\\"))
+}
+writeLines(c(lines,table_end("Fold conv.: percentage of 25,000 fits meeting $10^{-6}$. Data conv.: percentage of datasets with all 25 fits meeting that tolerance. A dash means not applicable.")),
+  file.path(output,"comparison_table.tex"))
 source("code/make_simulation_summary_figure.R", local=new.env(parent=environment()))
 capture.output({
   cat("FINAL MONTE CARLO AUDIT\n")
@@ -296,5 +314,5 @@ capture.output({
   cat("First-step training contrast maximum gaps:\n")
   print(c(main=max(abs(solver$training_target_firststep_gap)),
           expanded=max(abs(grid_solver$training_target_firststep_gap))))
-},file=Sys.getenv("REVISION_AUDIT_FILE","review/numerical_20261120/monte_carlo_audit.txt"))
+},file=Sys.getenv("REVISION_AUDIT_FILE","results/final_arm/monte_carlo_audit.txt"))
 cat("Main and supplementary Monte Carlo tables and diagnostics regenerated.\n")

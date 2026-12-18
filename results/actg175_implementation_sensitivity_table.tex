@@ -9,9 +9,9 @@ Estimator & Implementation & ATE & S.E. & Conv. \\
 \midrule
 Arm plug-in & Repeated cross-fitted & 49.260 & 5.424 & 50/50 \\
 Arm plug-in & Full sample & 49.244 & 5.256 & 1/1 \\
-Arm targeted-score & Repeated cross-fitted & 49.894 & 5.403 & 50/50 \\
-Arm targeted-score & Full sample & 49.822 & 5.252 & 1/1 \\
+Arm TSE & Repeated cross-fitted & 49.894 & 5.403 & 50/50 \\
+Arm TSE & Full sample & 49.822 & 5.252 & 1/1 \\
 \bottomrule\end{tabular*}
 \par\medskip\footnotesize
-Cross-fitted intervals use 10 repetitions of five-fold cross-fitting and include between-partition variability. Their convergence denominator is $10\times5=50$ training fits per procedure; $50/50$ means all 50 meet the stated score tolerance. Full-sample rows use one fit, so their denominator is 1, and their standard errors do not include between-partition variability. The comparison is numerical sensitivity evidence, not a full-sample asymptotic theorem.
+Conv.: fits meeting the score tolerance. Cross-fitted standard errors include variation across 10 five-fold splits (50 fits); full-sample estimates use one fit.
 \end{table}

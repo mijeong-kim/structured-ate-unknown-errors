@@ -7,7 +7,8 @@ stopifnot(max(abs(diagnostics$training_target_firststep_gap)) < 1e-8)
 order <- c("Arm plug-in","Arm targeted-score","Arm one-step","Pooled plug-in",
            "Pooled targeted-score","AIPW","Entropy balancing","DoubleML-IRM",
            "HAL-DR","MA-DR","GAM-AIPW","NN-AIPW","BART","Forest-based TMLE","Athey EIF")
-print_label <- function(x) ifelse(x=="Athey EIF","Athey EIF (shift)",x)
+print_label <- function(x) ifelse(x=="Athey EIF","Athey EIF (shift)",
+                                  sub(" targeted-score$", " TSE", x))
 tex_scientific <- function(x) {
   if (!is.finite(x)) return("--")
   if (x == 0) return("$0$")
@@ -27,21 +28,25 @@ for (application in c("ACTG175","ACTG175_log")) {
   z <- estimates[estimates$application==application,]
   z <- z[match(order,z$estimator),]
   dd <- diagnostics[diagnostics$application==application,]
+  show_percent <- application == "ACTG175"
   convergence <- vapply(z$estimator,function(estimator) {
     d <- dd[dd$estimator==estimator,]
-    if (!nrow(d) || all(d$method=="one_step")) "--" else {
+    if (!nrow(d) || all(d$method=="one_step")) "--" else if (show_percent) {
+      sprintf("%.1f", 100 * mean(d$converged))
+    } else {
       sprintf("%d/%d",sum(d$converged),nrow(d))
     }
   },character(1))
   caption <- switch(application,
-    ACTG175="ACTG175 week-20 CD4 analysis ($n=2139$). Structured estimates and AIPW use ten repeated five-fold partitions.",
-    ACTG175_log="ACTG175 log-CD4 sensitivity analysis ($n=2139$), using the same estimator family and ten repeated five-fold partitions.")
+    ACTG175="ACTG175 week-20 CD4 analysis ($n=2139$).",
+    ACTG175_log="ACTG175 log-CD4 sensitivity analysis ($n=2139$).")
   label <- switch(application, ACTG175="tab:actg175_main",
                   ACTG175_log="tab:actg175_log_sensitivity")
   path <- switch(application, ACTG175="results/actg175_main_table.tex",
                  ACTG175_log="results/actg175_log_sensitivity_table.tex")
   lines <- table_start(caption,label,
-    "Estimator & ATE & S.E. & 95\\% CI & Width & Split s.d. & Conv.","lrrrrrr",
+    paste0("Estimator & ATE & S.E. & 95\\% CI & Width & Split s.d. & Conv.",
+           if (show_percent) " (\\%)" else ""),"lrrrrrr",
     fixed_font=application=="ACTG175")
   for (i in seq_len(nrow(z))) {
     row <- z[i,]
@@ -51,17 +56,15 @@ for (application in c("ACTG175","ACTG175_log")) {
       label,row$estimate,row$se,row$ci_lower,row$ci_upper,row$ci_upper-row$ci_lower,
       row$split_sd,convergence[i]))
   }
-  note <- paste("Conv.: training fits meeting the score tolerance $10^{-10}$,",
-    "out of $10\\times5=50$ fits per procedure from 10 repetitions of five-fold cross-fitting;",
-    "$50/50$ means all 50 fits converge.",
-    "$^{*}$ marks an estimator with at least one nonconverged fit, whose returned values remain",
-    "in the summary. For the analytic one-step and external benchmarks, a dash indicates that this",
-    "score-equation criterion is not applicable, not a convergence failure.",
-    "The four iterative structured procedures use the same folds and OLS starts; all structured",
-    "intervals include between-partition variability. External learners retain their method-native",
-    "fitting schemes. Athey EIF imposes a marginal-shift restriction and is a sensitivity analysis,",
-    "not a verified unrestricted ATE estimate. Split s.d. is partition or repeated-run variability,",
-    "not the final sampling standard error.")
+  conv_note <- if (show_percent) {
+    "Conv.: percentage of training fits meeting the $10^{-10}$ score tolerance."
+  } else {
+    "Conv.: fits meeting the $10^{-10}$ score tolerance out of 50 (10 repetitions of five-fold cross-fitting)."
+  }
+  note <- paste(conv_note, "A dash means not applicable. Split s.d.: standard deviation across splits or runs, not the sampling standard error. Athey EIF assumes a constant marginal shift.")
+  if (any(!is.na(dd$converged) & !dd$converged & dd$estimator %in% z$estimator)) {
+    note <- paste(note, "$^{*}$At least one fit missed the tolerance; all returned estimates are included.")
+  }
   writeLines(c(lines,table_end(note,fixed_font=application=="ACTG175")),path)
   if (application!="ACTG175_log") {
     pdf("results/actg175_ci_forest.pdf",
@@ -92,13 +95,21 @@ for (method in c("plugin","targeted")) {
   row <- z[z$estimator==name,]
   reference <- full[full$application=="ACTG175" & !full$pooled & full$method==method,]
   lines <- c(lines,sprintf("%s & Repeated cross-fitted & %.3f & %.3f & 50/50 \\\\",
-    name,row$estimate,row$se),sprintf("%s & Full sample & %.3f & %.3f & %d/1 \\\\",
-    name,reference$estimate,reference$se,as.integer(reference$converged)))
+    print_label(name),row$estimate,row$se),sprintf("%s & Full sample & %.3f & %.3f & %d/1 \\\\",
+    print_label(name),reference$estimate,reference$se,as.integer(reference$converged)))
 }
-writeLines(c(lines,table_end(paste("Cross-fitted intervals use 10 repetitions of five-fold cross-fitting",
-  "and include between-partition variability. Their convergence denominator is $10\\times5=50$",
-  "training fits per procedure; $50/50$ means all 50 meet the stated score tolerance.",
-  "Full-sample rows use one fit, so their denominator is 1, and their standard errors do not include between-partition variability.",
-  "The comparison is numerical sensitivity evidence, not a full-sample asymptotic theorem."))),
+writeLines(c(lines,table_end("Conv.: fits meeting the score tolerance. Cross-fitted standard errors include variation across 10 five-fold splits (50 fits); full-sample estimates use one fit.")),
   "results/actg175_implementation_sensitivity_table.tex")
 
+audit <- do.call(rbind,lapply(split(diagnostics,list(diagnostics$application,
+                                                    diagnostics$estimator),drop=TRUE),function(z) {
+  data.frame(application=z$application[1],estimator=z$estimator[1],method=z$method[1],
+    folds=nrow(z),converged=sum(z$converged,na.rm=TRUE),
+    converged_1e8=sum(z$score_residual<=1e-8),fallback_pct=100*mean(z$fallback),
+    median_updates=median(z$iterations+z$fallback_iterations),
+    max_residual=max(z$score_residual),
+    median_epsilon=if(all(is.na(z$epsilon))) NA_real_ else median(z$epsilon),
+    p95_abs_epsilon=if(all(is.na(z$epsilon))) NA_real_ else quantile(abs(z$epsilon),.95))
+}))
+write.csv(audit,file.path(output,"convergence_summary.csv"),row.names=FALSE)
+message("ACTG175 tables and intervals generated. The combined audit is generated with birthweight.")

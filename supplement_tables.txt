@@ -1,0 +1,13 @@
+sim/treatment_specific_scale_overlap_table.tex
+sim/within_arm_shape_violation_table.tex
+results/actg175_log_sensitivity_table.tex
+results/actg175_implementation_sensitivity_table.tex
+results/revision_application_audit_table.tex
+results/revision_report/grid_common_table.tex
+results/revision_report/grid_shape_table.tex
+results/revision_report/rct_table.tex
+results/revision_report/grid_convergence_table.tex
+results/revision_report/targeting_table.tex
+results/revision_report/failure_aware_table.tex
+results/revision_report/grid_failure_aware_table.tex
+results/revision_report/comparison_table.tex

@@ -1,0 +1,72 @@
+Exploratory example search recorded before fitting the new candidate outcomes.
+Date: 21 November 2026. Work is confined to SP_rev; manuscripts are not replaced.
+
+Candidates and scientific definitions:
+1. NHEFS: smoking cessation (qsmk) versus continued smoking; weight change
+   wt82_71 in kg. Baseline age, weight, smoking intensity/duration, sex, race,
+   education, activity and exercise. Fixed quadratic terms for the four
+   continuous predictors and one cessation-by-baseline-intensity interaction.
+   Complete-case analysis is a working illustration, not a solution to censoring.
+2. Cattaneo/Stata birth cohort: maternal smoking versus not smoking; infant
+   birth weight in grams. Maternal/paternal demographics and prior first-birth
+   status only. No gestational age, prenatal visits or other possible mediators.
+   Fixed maternal-age quadratic and smoking-by-maternal-age interaction.
+   Variable availability/coding will be checked before estimator fitting.
+3. Lindner PCI: abciximab versus usual PCI care; six-month cardiac costs.
+   Height, sex, diabetes, recent MI, ejection fraction and vessels treated.
+   Stent deployment and survival are excluded from adjustment because they may
+   be concomitant/post-treatment. Rescue treatment, residual confounding, and
+   death-related cost accumulation are substantive limitations, not solved by
+   statistical fit.
+
+Rules:
+- Raw outcome scale; no favorable subgroup selection, outcome trimming, or
+  mean-basis search based on interval widths.
+- The same frozen arm-specific plug-in / targeted-score implementation and
+  controls as the manuscript. All finite failed fits are retained and flagged.
+- A first five-fold partition is a computational/diagnostic screen, not a final
+  repeated-cross-fitting analysis. Only promising candidates proceed to ten
+  repeated five-fold partitions using unchanged settings.
+- Every screened candidate and any rejected fit remain in the record.
+- Inspect structural atoms, arm sizes, mean fit, within-arm residual scale/shape,
+  overlap, score residuals, and information conditioning before interpreting
+  interval widths. Diagnostics cannot prove the independence/causal assumptions.
+- Report OLS-HC3 and matched-basis cross-fitted AIPW for all computational screens.
+  Flexible GAM-AIPW is an additional comparator, not a post-hoc tuned competitor.
+- Screen requires at least 200 observations per arm and no substantial structural
+  zero mass; clear residual-scale dependence, severe overlap problems or failed
+  full-score fits prevent calling an interval-width gain validated precision.
+- The numerical checks are descriptive. No empirical true ATE, RMSE or confidence
+  coverage is known. Narrower working intervals alone do not establish efficiency.
+- This is an exploratory search. Selection of an example after inspection is not
+  independent confirmation of a universal method advantage.
+
+Coding clarification before any new candidate estimator fits:
+- Old NHEFS and small MASS birthwt outputs were inspected but are incompatible
+  legacy fits, not blinded prior evidence or reusable revised estimates.
+- Cattaneo has impossible father-age zeros. These are encoded as unknown using
+  median imputation plus an explicit unknown-father indicator, without deleting
+  observations or inspecting effect estimates. Father education is similarly
+  imputed for those unknown-father records. Maternal schooling zeros are retained.
+- Candidate baselines are standardized once, as in the current implementation.
+- Matched-basis AIPW uses exactly the structured OLS outcome basis. Separate-arm
+  linear AIPW and a fixed k=4 smooth GAM-AIPW provide broader comparisons.
+- A within-arm high/low fitted-quintile SD or MAD ratio above 1.5 is a caution
+  flag, not a calibrated independence test or proof of invalidity. Absolute
+  residual rank correlations are also reported without nominal p-values.
+- All three structured procedures (plug-in, targeted-score and one-step) are
+  checked. First-partition findings are exploratory and never presented as ten
+  repeated partitions. All candidates remain visible even without a width gain.
+
+After the initial partition (all three results retained):
+- Cattaneo shows a modest width reduction with relatively flat fitted-mean
+  scale screening. NHEFS shows no clear advantage over OLS. Lindner has a larger
+  apparent gain but stronger residual-scale and treatment-definition concerns.
+- For transparency, run ten repeated five-fold partitions for ALL three rather
+  than extending only the favorable candidate. No formula, rows, scale or tuning
+  settings change. Repeated partitions test split sensitivity, not independent
+  replication or confidence coverage.
+- Scale flags must be symmetric: a ratio below 1/1.5 also indicates a departure
+  from constancy. This clarification is made after the first partition and is
+  not represented as a blinded prespecification or used to alter any fit.
+
