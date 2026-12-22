@@ -1,17 +1,30 @@
 # Structured Semiparametric Estimation of Average Treatment Effects with Treatment-Specific Non-Gaussian Error Distributions
 
-Replication materials for the Statistical Papers revision. Work from the directory containing this README. Use a fresh copy, not the older files at the repository root.
+Replication materials for the Statistical Papers revision. The current files are listed in [FILES.sha256](./FILES.sha256). Older manuscript PDFs and NSW outputs are not part of this revision.
+
+## Table 4: nonlinear conditional means
+
+[Download the standalone Table 4 archive](./Table_4_reproduction.zip). It contains all scripts, synthetic results, convergence diagnostics and an internal README for Sections 5.1 and 5.5 and Supplementary Section 6.1. The analysis compares full and reduced mean models on the same 1,000 simulated datasets of size 500. The two added terms are `0.5*(W1^2 - 1)` and `0.5*A*W1*W2`. The true ATE is 0.75.
+
+Extract this ZIP in a **separate, empty directory**. Do not merge its `code/` folder with the repository. To inspect the published numbers without refitting, open `reference/summary.csv` and `reference/paired.csv`. To refit, follow the enclosed README and run these commands from the extracted directory:
+
+```sh
+Rscript code/run_reviewer2_mean.R 4 1000
+Rscript code/collect_reviewer2_mean.R
+```
+
+The collector writes new files under `results/reviewer2_mean/`. Table 4 is independent of the scripts below. The ACTG175 and birthweight analyses are now Tables 5 and 6, respectively.
 
 ## Choose a check
 
 | Task | Command | Input |
 | --- | --- | --- |
-| Compare the main simulation tables, S1, S2 and the application estimates with the supplied summaries | `Rscript verify_results.R` | GitHub folder, base R, offline |
+| Compare Tables 2–3, 5–6, S1 and S2 with the supplied summaries | `Rscript verify_results.R` | GitHub folder, base R, offline |
 | Recompute the main, grid and four-level sensitivity summaries from replications | `Rscript verify_results.R --full` | Full ZIP, base R, offline |
-| Rebuild the 17 numerical tables (Tables 2–5 and S1–S13) and compare their TeX lines | `Rscript rebuild_tables.R` | Full ZIP, R with data.table, Python 3.9+ |
+| Rebuild the 17 numerical tables other than Table 4 (Tables 2–3, 5–6 and S1–S13) and compare their TeX lines | `Rscript rebuild_tables.R` | Full ZIP, R with data.table, Python 3.9+ |
 | Refit all five structured estimators for a historical or expanded dataset | `Rscript replay_simulation.R historical 2803` or `Rscript replay_simulation.R expanded 166` | Full ZIP, R packages and a C++ toolchain |
 
-**[Download the complete replication asset](https://github.com/mijeong-kim/structured-ate-unknown-errors/releases/download/sp-revision-2/structured-ate-sp-revision-2.zip)**. The two automatically generated GitHub source archives omit replication records. The extracted asset contains a single `sp-revision-2` folder. From inside it, `shasum -a 256 -c FILES.sha256` checks its contents on macOS. Check the ZIP against the separate checksum on the [release page](https://github.com/mijeong-kim/structured-ate-unknown-errors/releases/tag/sp-revision-2).
+The offline summary check uses the files in this repository. The tasks marked **Full ZIP** require the separate legacy archive `structured-ate-sp-revision-2.zip` with replication records; it is not the GitHub source download or the Table 4 ZIP. The table numbers inside that archive predate the insertion of Table 4. To verify the current repository files on macOS, run `shasum -a 256 -c FILES.sha256` at the repository root.
 
 The table rebuild writes to a new `rebuilt-*` directory. It regenerates the simulation summaries and plots using archived synthetic estimates, solver diagnostics and the S2 summary. It reconstructs the application tables and interval plots from aggregate results; it does not refit the empirical models. Use `verify_results.R --full` to check the S2 summary against its raw records. Table 1 is a conceptual comparison, not a numerical result. TeX files are fragments for the paper, not standalone documents. Minor numeric or rendering differences can be environment-dependent.
 
@@ -33,8 +46,9 @@ The primary estimator is the arm-specific efficient-score plug-in. The targeted-
 | S6–S9: size, allocation, randomization, convergence | `results/revision_report/grid_summary.csv`, `grid_solver_summary.csv` and corresponding TeX fragments |
 | S10–S13: targeting, conditional summaries and small-arm results | `results/revision_report/`; S13 uses the same final grid cell as S7, not the independent numerical check |
 | Final starts and independent numerical check | `results/final_arm/checked_cells.csv`; full ZIP also includes study and validation estimates and training-fit audits |
-| Tables 4–5, S3–S5 | `results/*_table.tex`; `results/revision_applications_final/` and `results/revision_birthweight_20261121/` |
-| Figures 1–2, S1–S6 | PDF and PNG assets directly under `results/`; the raw/log CD4 histogram is supplied as an archived image |
+| Table 4: nonlinear conditional means | [Standalone ZIP](./Table_4_reproduction.zip), including `reference/summary.csv`, `reference/paired.csv` and `reference/nonlinear_mean.tex` |
+| Tables 5–6, S3–S5 | `results/*_table.tex`; `results/revision_applications_final/` and `results/revision_birthweight_20261121/` |
+| Figures 1–2, S1–S5 | PDF and PNG assets directly under `results/`; the raw/log CD4 histogram is supplied as an archived image |
 | Exploratory screening | `results/example_screen_20261121/` contains the screening plan, clarifications and summaries for all three candidates |
 
 ### Counting replications
@@ -51,4 +65,4 @@ The analysis used R 4.6.1. See `environment/package_versions.csv` for package ve
 - **Optional exploratory screen:** in a separate copy run `Rscript prepare_data.R both`, then `Rscript code/acquire_example_candidates.R` and `Rscript code/screen_causal_examples.R Cattaneo 10` (also NHEFS and Lindner). See `environment/source_manifest.csv` for the original public sources. These are exploratory checks, not additional main applications.
 - **Long simulation run:** from the full ZIP, `CORES=4 sh run_all_simulations.sh` creates a separate `refit-simulations.*` workspace. It reconstructs the historical comparators using the supplied inputs, recomputes the enlarged-budget benchmarks, runs the expanded grid, applies continuation and verified restarts, and runs the two additional S2 levels. It needs substantial disk space and computation. The defaults preserve replication indices, seeds and scoring tolerances. The shorter archive checks above do not require a production rerun.
 
-This package does not distribute participant-level empirical records, review correspondence or manuscript sources. Keep generated working directories outside any public upload.
+The current replication files listed in `FILES.sha256` exclude participant-level empirical records, review correspondence and manuscript sources. Keep generated working directories outside any public upload.
